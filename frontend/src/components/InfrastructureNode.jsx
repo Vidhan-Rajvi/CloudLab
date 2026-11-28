@@ -3,12 +3,15 @@ import { summarizeConfig } from '../utils/componentSchemas'
 
 function InfrastructureNode({ data, selected }) {
   const isConfigured = Boolean(data.configured)
+  const validationStatus = data.validationStatus || null
   const summary = data.config
     ? summarizeConfig(data.category, data.config)
     : 'Design component'
 
+  const statusClass = validationStatus ? `validation-${validationStatus}` : ''
+
   return (
-    <div className={`infrastructure-node ${selected ? 'selected' : ''}`}>
+    <div className={`infrastructure-node ${selected ? 'selected' : ''} ${statusClass}`}>
       <Handle
         type="target"
         position={Position.Left}
@@ -28,9 +31,21 @@ function InfrastructureNode({ data, selected }) {
         <div className={`node-icon ${data.color}`}>
           {data.icon}
         </div>
-        {data.config?.region && (
-          <span className="node-region-badge">{data.config.region}</span>
-        )}
+        <div className="node-badges-group">
+          {validationStatus === 'error' && (
+            <span className="node-validation-badge error" title="Validation error on this resource">
+              ✕ Error
+            </span>
+          )}
+          {validationStatus === 'warning' && (
+            <span className="node-validation-badge warning" title="Validation warning on this resource">
+              ! Warn
+            </span>
+          )}
+          {data.config?.region && (
+            <span className="node-region-badge">{data.config.region}</span>
+          )}
+        </div>
       </div>
 
       <div className="node-content">

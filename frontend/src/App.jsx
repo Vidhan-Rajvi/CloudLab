@@ -9,7 +9,7 @@ import './App.css'
 
 const navigation = [
   { icon: '◈', label: 'Overview', active: true },
-  { icon: '▦', label: 'Infrastructure Designer', tag: '9.6' },
+  { icon: '▦', label: 'Infrastructure Designer', tag: '9.7' },
   { icon: '⌁', label: 'Simulations', tag: 'Soon' },
   { icon: '⇧', label: 'Deployments', tag: 'Soon' },
   { icon: '◉', label: 'Monitoring', tag: 'Soon' },

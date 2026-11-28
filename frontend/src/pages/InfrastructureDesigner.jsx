@@ -17,12 +17,14 @@ import {
 import '@xyflow/react/dist/style.css'
 import InfrastructureNode from '../components/InfrastructureNode'
 import ConfigurationPanel from '../components/ConfigurationPanel'
+import ValidationPanel from '../components/ValidationPanel'
 import {
   COMPONENT_CATALOG,
   COMPONENT_CATEGORIES,
 } from '../data/componentCatalog'
 import { validateConnection } from '../utils/connectionRules'
 import { getDefaultConfig } from '../utils/componentSchemas'
+import { validateInfrastructure } from '../utils/validationEngine'
 import {
   createDesign,
   deleteDesign,
@@ -109,15 +111,19 @@ const defaultEdgeOptions = {
 }
 
 function serializeNodesForSave(nodes) {
-  return nodes.map((node) => ({
-    id: node.id,
-    type: node.type || 'infrastructure',
-    position: {
-      x: Math.round(node.position.x * 100) / 100,
-      y: Math.round(node.position.y * 100) / 100,
-    },
-    data: { ...node.data },
-  }))
+  return nodes.map((node) => {
+    const cleanData = { ...node.data }
+    delete cleanData.validationStatus
+    return {
+      id: node.id,
+      type: node.type || 'infrastructure',
+      position: {
+        x: Math.round(node.position.x * 100) / 100,
+        y: Math.round(node.position.y * 100) / 100,
+      },
+      data: cleanData,
+    }
+  })
 }
 
 function serializeEdgesForSave(edges) {
@@ -153,12 +159,86 @@ function DesignerCanvas() {
   const [modalTab, setModalTab] = useState('save')
   const [modalError, setModalError] = useState('')
 
+  // Phase 9.7 — Validation engine state
+  const [validationResult, setValidationResult] = useState(null)
+  const [isValidationOpen, setIsValidationOpen] = useState(false)
+
   const nextNodeId = useRef(1)
-  const { fitView, screenToFlowPosition } = useReactFlow()
+  const { fitView, screenToFlowPosition, setCenter } = useReactFlow()
 
   const showFeedback = useCallback((type, message) => {
     setFeedback({ type, message })
   }, [])
+
+  const applyValidationHighlights = useCallback(
+    (result) => {
+      const statusMap = result?.nodeStatusMap || {}
+      setNodes((currentNodes) =>
+        currentNodes.map((node) => ({
+          ...node,
+          data: {
+            ...node.data,
+            validationStatus: result
+              ? statusMap[node.id] || 'valid'
+              : null,
+          },
+        })),
+      )
+    },
+    [setNodes],
+  )
+
+  const runDesignValidation = useCallback(
+    (targetNodes = nodes, targetEdges = edges, openDrawer = true) => {
+      const result = validateInfrastructure(targetNodes, targetEdges)
+      setValidationResult(result)
+      applyValidationHighlights(result)
+
+      if (openDrawer) {
+        setConfiguringNodeId(null)
+        setIsValidationOpen(true)
+      }
+
+      if (result.isValid) {
+        showFeedback(
+          'success',
+          `Validation passed (${result.summary.passedChecks}/${result.summary.totalChecks} checks passed, ${result.summary.warnings} warnings).`,
+        )
+      } else {
+        showFeedback(
+          'error',
+          `Validation found ${result.summary.errors} error${result.summary.errors === 1 ? '' : 's'} and ${result.summary.warnings} warning${result.summary.warnings === 1 ? '' : 's'}.`,
+        )
+      }
+
+      return result
+    },
+    [applyValidationHighlights, edges, nodes, showFeedback],
+  )
+
+  const handleFocusValidationNode = useCallback(
+    (nodeId) => {
+      const targetNode = nodes.find((n) => n.id === nodeId)
+      if (!targetNode) {
+        showFeedback('error', `Resource "${nodeId}" is no longer on the canvas.`)
+        return
+      }
+
+      setNodes((currentNodes) =>
+        currentNodes.map((node) => ({
+          ...node,
+          selected: node.id === nodeId,
+        })),
+      )
+
+      setCenter(
+        targetNode.position.x + 110,
+        targetNode.position.y + 60,
+        { zoom: 1.05, duration: 350 },
+      )
+    },
+    [nodes, setCenter, setNodes, showFeedback],
+  )
 
   const refreshSavedDesigns = useCallback(async () => {
     setLoadingDesigns(true)
@@ -320,6 +400,7 @@ function DesignerCanvas() {
         selected: false,
         data: {
           ...node.data,
+          validationStatus: null,
           config: node.data.config ? { ...node.data.config } : undefined,
         },
       }))
@@ -344,44 +425,51 @@ function DesignerCanvas() {
     }
 
     if (selectedNodeIds.size > 0) {
-      setNodes((currentNodes) =>
-        currentNodes.filter((node) => !selectedNodeIds.has(node.id)),
+      const nextNodes = nodes.filter((node) => !selectedNodeIds.has(node.id))
+      const nextEdges = edges.filter(
+        (edge) =>
+          !edge.selected &&
+          !selectedNodeIds.has(edge.source) &&
+          !selectedNodeIds.has(edge.target),
       )
-      setEdges((currentEdges) =>
-        currentEdges.filter(
-          (edge) =>
-            !edge.selected &&
-            !selectedNodeIds.has(edge.source) &&
-            !selectedNodeIds.has(edge.target),
-        ),
-      )
+      setNodes(nextNodes)
+      setEdges(nextEdges)
+      if (isValidationOpen) {
+        runDesignValidation(nextNodes, nextEdges, false)
+      }
       return
     }
 
-    setEdges((currentEdges) =>
-      currentEdges.filter((edge) => !edge.selected),
-    )
-  }, [configuringNodeId, nodes, setEdges, setNodes])
+    const nextEdges = edges.filter((edge) => !edge.selected)
+    setEdges(nextEdges)
+    if (isValidationOpen) {
+      runDesignValidation(nodes, nextEdges, false)
+    }
+  }, [configuringNodeId, edges, isValidationOpen, nodes, runDesignValidation, setEdges, setNodes])
 
   const handleSaveNodeConfig = useCallback(
     (nodeId, updatedData) => {
-      setNodes((currentNodes) =>
-        currentNodes.map((node) =>
-          node.id === nodeId
-            ? {
-                ...node,
-                data: {
-                  ...node.data,
-                  ...updatedData,
-                },
-              }
-            : node,
-        ),
+      const nextNodes = nodes.map((node) =>
+        node.id === nodeId
+          ? {
+              ...node,
+              data: {
+                ...node.data,
+                ...updatedData,
+              },
+            }
+          : node,
       )
+      setNodes(nextNodes)
       setConfiguringNodeId(null)
-      showFeedback('success', `Updated configuration for ${updatedData.label}.`)
+
+      if (isValidationOpen) {
+        runDesignValidation(nextNodes, edges, false)
+      } else {
+        showFeedback('success', `Updated configuration for ${updatedData.label}.`)
+      }
     },
-    [setNodes, showFeedback],
+    [edges, isValidationOpen, nodes, runDesignValidation, setNodes, showFeedback],
   )
 
   // Phase 9.6 — Save, Load, Update, New & Delete handlers
@@ -460,6 +548,8 @@ function DesignerCanvas() {
       }))
 
       setConfiguringNodeId(null)
+      setValidationResult(null)
+      setIsValidationOpen(false)
       setNodes(restoredNodes)
       setEdges(restoredEdges)
       setActiveDesignId(design.id)
@@ -497,6 +587,8 @@ function DesignerCanvas() {
 
   const handleStartNewDesign = () => {
     setConfiguringNodeId(null)
+    setValidationResult(null)
+    setIsValidationOpen(false)
     setNodes(buildInitialNodes())
     setEdges([])
     setActiveDesignId(null)
@@ -520,9 +612,14 @@ function DesignerCanvas() {
 
   const openConfigureForSelected = useCallback(() => {
     if (selectedNodes.length === 1) {
+      setIsValidationOpen(false)
       setConfiguringNodeId(selectedNodes[0].id)
     }
   }, [selectedNodes])
+
+  const issueBadgeCount = validationResult
+    ? validationResult.summary.errors + validationResult.summary.warnings
+    : null
 
   return (
     <div className="designer-page">
@@ -715,8 +812,8 @@ function DesignerCanvas() {
           <div className="designer-sidebar-note">
             <span>ⓘ</span>
             <p>
-              Use Save Design and Load in the top bar to persist your
-              architecture in PostgreSQL across sessions.
+              Click Validate Design to inspect configuration, connectivity,
+              and architecture health before simulation.
             </p>
           </div>
         </aside>
@@ -726,10 +823,22 @@ function DesignerCanvas() {
             <div>
               <div className="canvas-eyebrow">VISUAL WORKSPACE</div>
               <h1>Infrastructure Canvas</h1>
-              <p>Connect, configure, and persist your cloud architecture.</p>
+              <p>Connect, configure, validate, and persist your cloud architecture.</p>
             </div>
 
             <div className="canvas-actions">
+              <button
+                type="button"
+                className="canvas-action validate"
+                onClick={() => runDesignValidation(nodes, edges, true)}
+                title="Validate architecture nodes, configurations, and connections"
+              >
+                ✓ Validate Design
+                {issueBadgeCount !== null && (
+                  <span className="validate-btn-count">{issueBadgeCount}</span>
+                )}
+              </button>
+
               <button
                 type="button"
                 className="canvas-action secondary"
@@ -825,6 +934,9 @@ function DesignerCanvas() {
                   pannable
                   zoomable
                   nodeColor={(node) => {
+                    if (node.data?.validationStatus === 'error') return '#ff6b7a'
+                    if (node.data?.validationStatus === 'warning') return '#f6a65c'
+
                     const colors = {
                       purple: '#8b7cff',
                       blue: '#54a9ef',
@@ -840,7 +952,7 @@ function DesignerCanvas() {
                 />
 
                 <Panel position="top-left" className="canvas-hint">
-                  Drag from node handles to connect · Click Save Design to persist
+                  Connect handles · Configure resources · Click Validate Design to audit architecture
                 </Panel>
               </ReactFlow>
             </div>
@@ -852,6 +964,18 @@ function DesignerCanvas() {
                 onClose={() => setConfiguringNodeId(null)}
               />
             )}
+
+            {isValidationOpen && validationResult && !configuringNode && (
+              <ValidationPanel
+                result={validationResult}
+                onRevalidate={() => runDesignValidation(nodes, edges, true)}
+                onFocusNode={handleFocusValidationNode}
+                onClose={() => {
+                  setIsValidationOpen(false)
+                  applyValidationHighlights(null)
+                }}
+              />
+            )}
           </div>
 
           <div className="canvas-footer">
@@ -859,8 +983,8 @@ function DesignerCanvas() {
               <span className="designer-live-dot" />
               Canvas ready · {edges.length} connection{edges.length === 1 ? '' : 's'}
             </span>
-            <span>Connect · Configure · Save · Load</span>
-            <span>Phase 9.6 · Design Persistence</span>
+            <span>Connect · Configure · Validate · Save</span>
+            <span>Phase 9.7 · Design Validation Engine</span>
           </div>
         </main>
       </div>
