@@ -18,6 +18,14 @@ import '@xyflow/react/dist/style.css'
 import InfrastructureNode from '../components/InfrastructureNode'
 import ConfigurationPanel from '../components/ConfigurationPanel'
 import ValidationPanel from '../components/ValidationPanel'
+import ImportPreviewModal from '../components/ImportPreviewModal'
+import {
+  createArchitectureDocument,
+  downloadArchitectureJSON,
+  downloadArchitecturePNG,
+  downloadArchitectureSVG,
+} from '../utils/architectureExport'
+import { parseArchitectureJSON } from '../utils/architectureImport'
 import {
   COMPONENT_CATALOG,
   COMPONENT_CATEGORIES,
@@ -163,7 +171,17 @@ function DesignerCanvas() {
   const [validationResult, setValidationResult] = useState(null)
   const [isValidationOpen, setIsValidationOpen] = useState(false)
 
+  // Phase 9.8 — Architecture Export & Import state
+  const [importPreviewResult, setImportPreviewResult] = useState(null)
+  const [importFileName, setImportFileName] = useState('')
+  const [isImporting, setIsImporting] = useState(false)
+  const [isExportMenuOpen, setIsExportMenuOpen] = useState(false)
+  const [exportingFormat, setExportingFormat] = useState('')
+
   const nextNodeId = useRef(1)
+  const fileInputRef = useRef(null)
+  const canvasContainerRef = useRef(null)
+  const exportDropdownRef = useRef(null)
   const { fitView, screenToFlowPosition, setCenter } = useReactFlow()
 
   const showFeedback = useCallback((type, message) => {
@@ -585,6 +603,133 @@ function DesignerCanvas() {
     }
   }
 
+  useEffect(() => {
+    if (!isExportMenuOpen) return
+    const handleOutsideClick = (event) => {
+      if (
+        exportDropdownRef.current &&
+        !exportDropdownRef.current.contains(event.target)
+      ) {
+        setIsExportMenuOpen(false)
+      }
+    }
+    window.document.addEventListener('mousedown', handleOutsideClick)
+    return () =>
+      window.document.removeEventListener('mousedown', handleOutsideClick)
+  }, [isExportMenuOpen])
+
+  // Phase 9.8 — Export & Import handlers
+  const handleExportJSON = () => {
+    setIsExportMenuOpen(false)
+    try {
+      const doc = createArchitectureDocument({
+        name: designName,
+        description: designDescription,
+        nodes,
+        edges,
+      })
+      downloadArchitectureJSON(doc, designName)
+      showFeedback('success', `Exported "${doc.design.name}" as JSON.`)
+    } catch (err) {
+      showFeedback('error', err.message || 'Failed to export JSON.')
+    }
+  }
+
+  const handleExportImage = async (format) => {
+    setIsExportMenuOpen(false)
+    setExportingFormat(format)
+    try {
+      const targetEl =
+        canvasContainerRef.current?.querySelector('.react-flow') ||
+        canvasContainerRef.current
+      if (format === 'svg') {
+        await downloadArchitectureSVG(targetEl, designName)
+        showFeedback('success', `Exported "${designName}" as SVG diagram.`)
+      } else {
+        await downloadArchitecturePNG(targetEl, designName)
+        showFeedback('success', `Exported "${designName}" as PNG image.`)
+      }
+    } catch (err) {
+      showFeedback(
+        'error',
+        err.message || `Failed to export ${format.toUpperCase()}.`,
+      )
+    } finally {
+      setExportingFormat('')
+    }
+  }
+
+  const handleTriggerImport = () => {
+    if (fileInputRef.current) {
+      fileInputRef.current.value = ''
+      fileInputRef.current.click()
+    }
+  }
+
+  const handleImportFileSelected = async (event) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+
+    try {
+      const text = await file.text()
+      const parsedResult = parseArchitectureJSON(text)
+      setImportFileName(file.name)
+      setImportPreviewResult(parsedResult)
+    } catch {
+      setImportFileName(file.name)
+      setImportPreviewResult({
+        valid: false,
+        errors: [
+          {
+            severity: 'error',
+            code: 'file-read-error',
+            message: 'Unable to read the selected architecture file.',
+            itemId: null,
+          },
+        ],
+        warnings: [],
+        architecture: null,
+      })
+    }
+  }
+
+  const handleCancelImport = () => {
+    if (isImporting) return
+    setImportPreviewResult(null)
+    setImportFileName('')
+  }
+
+  const handleConfirmImport = () => {
+    if (!importPreviewResult?.valid || !importPreviewResult.architecture) {
+      return
+    }
+
+    setIsImporting(true)
+    try {
+      const { name, description, nodes: importedNodes, edges: importedEdges } =
+        importPreviewResult.architecture
+
+      setConfiguringNodeId(null)
+      setValidationResult(null)
+      setIsValidationOpen(false)
+      setNodes(importedNodes)
+      setEdges(importedEdges)
+      setActiveDesignId(null)
+      setDesignName(name)
+      setDesignDescription(description)
+      setImportPreviewResult(null)
+      setImportFileName('')
+
+      showFeedback(
+        'success',
+        `Imported "${name}" as an unsaved draft (${importedNodes.length} resources, ${importedEdges.length} connections).`,
+      )
+      setTimeout(() => fitView({ padding: 0.2, duration: 300 }), 60)
+    } finally {
+      setIsImporting(false)
+    }
+  }
+
   const handleStartNewDesign = () => {
     setConfiguringNodeId(null)
     setValidationResult(null)
@@ -648,6 +793,68 @@ function DesignerCanvas() {
         </div>
 
         <div className="designer-topbar-actions">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,application/json"
+            className="sr-only-file-input"
+            onChange={handleImportFileSelected}
+            aria-label="Import architecture JSON file"
+          />
+
+          <button
+            type="button"
+            className="canvas-action secondary"
+            onClick={handleTriggerImport}
+            title="Import architecture from JSON file"
+          >
+            Import JSON
+          </button>
+
+          <div className="export-dropdown" ref={exportDropdownRef}>
+            <button
+              type="button"
+              className="canvas-action secondary"
+              onClick={() => setIsExportMenuOpen((open) => !open)}
+              disabled={Boolean(exportingFormat)}
+              aria-expanded={isExportMenuOpen}
+              title="Export architecture as JSON, SVG, or PNG"
+            >
+              {exportingFormat
+                ? `Exporting ${exportingFormat.toUpperCase()}...`
+                : 'Export ▾'}
+            </button>
+
+            {isExportMenuOpen && (
+              <div className="export-dropdown-menu" role="menu">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={handleExportJSON}
+                >
+                  <strong>Export JSON</strong>
+                  <span>Complete versioned architecture data</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleExportImage('svg')}
+                >
+                  <strong>Export SVG</strong>
+                  <span>Scalable vector diagram</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleExportImage('png')}
+                >
+                  <strong>Export PNG</strong>
+                  <span>High-resolution canvas snapshot</span>
+                </button>
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             className="canvas-action secondary"
@@ -892,6 +1099,7 @@ function DesignerCanvas() {
 
           <div className="canvas-workspace-body">
             <div
+              ref={canvasContainerRef}
               className="canvas-container"
               onDrop={onDrop}
               onDragOver={onDragOver}
@@ -983,8 +1191,8 @@ function DesignerCanvas() {
               <span className="designer-live-dot" />
               Canvas ready · {edges.length} connection{edges.length === 1 ? '' : 's'}
             </span>
-            <span>Connect · Configure · Validate · Save</span>
-            <span>Phase 9.7 · Design Validation Engine</span>
+            <span>Connect · Configure · Validate · Export · Import</span>
+            <span>Phase 9.8 · Architecture Export &amp; Import</span>
           </div>
         </main>
       </div>
@@ -1163,6 +1371,14 @@ function DesignerCanvas() {
           </div>
         </div>
       )}
+
+      <ImportPreviewModal
+        result={importPreviewResult}
+        fileName={importFileName}
+        onConfirm={handleConfirmImport}
+        onCancel={handleCancelImport}
+        importing={isImporting}
+      />
     </div>
   )
 }
