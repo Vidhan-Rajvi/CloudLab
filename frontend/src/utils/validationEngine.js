@@ -1,5 +1,5 @@
-import { getConfigFields } from './componentSchemas'
-import { validateConnection } from './connectionRules'
+import { getConfigFields } from './componentSchemas.js'
+import { validateConnection } from './connectionRules.js'
 
 const CIDR_REGEX = /^(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\/([0-9]|[1-2][0-9]|3[0-2])$/
 
