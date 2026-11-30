@@ -142,3 +142,17 @@ export const compareWhatIfScenario = (payload) =>
     method: 'POST',
     body: payload,
   })
+
+
+// Phase 11 — AI-Powered Infrastructure Analysis & Intelligent Recommendations API
+export const runInfrastructureAnalysis = (payload) =>
+  apiRequest('/analysis/run', {
+    method: 'POST',
+    body: payload,
+  })
+
+export const compareArchitectureImprovement = (payload) =>
+  apiRequest('/analysis/what-if/compare', {
+    method: 'POST',
+    body: payload,
+  })

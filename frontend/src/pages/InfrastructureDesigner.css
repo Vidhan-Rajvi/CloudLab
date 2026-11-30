@@ -2388,3 +2388,187 @@
   border-color: rgba(53, 211, 154, 0.85) !important;
   box-shadow: 0 0 0 2px rgba(53, 211, 154, 0.28);
 }
+
+/* Phase 11 — AI-Powered Infrastructure Analysis Studio */
+.analysis-drawer {
+  width: 470px;
+}
+
+.analysis-region-select {
+  background: #10192d;
+  color: #e6ecf8;
+  border: 1px solid #2b3854;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.analysis-grade-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.analysis-grade-pill.production_ready {
+  background: rgba(53, 211, 154, 0.16);
+  color: #35d39a;
+}
+
+.analysis-grade-pill.needs_hardening {
+  background: rgba(246, 166, 92, 0.18);
+  color: #f6a65c;
+}
+
+.analysis-grade-pill.at_risk {
+  background: rgba(255, 107, 122, 0.18);
+  color: #ff6b7a;
+}
+
+.analysis-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #b7c3db;
+  margin-top: 8px;
+}
+
+.analysis-fallback-note {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: rgba(139, 124, 255, 0.12);
+  color: #c5beff;
+  font-size: 11.5px;
+}
+
+.analysis-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.analysis-finding-card,
+.analysis-action-card {
+  background: #0e1627;
+  border: 1px solid #24314c;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.analysis-finding-card.critical,
+.analysis-finding-card.high {
+  border-left: 3px solid #ff6b7a;
+}
+
+.analysis-finding-card.medium {
+  border-left: 3px solid #f6a65c;
+}
+
+.analysis-finding-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.analysis-sev-pill {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.analysis-sev-pill.critical,
+.analysis-sev-pill.high {
+  background: rgba(255, 107, 122, 0.18);
+  color: #ff8992;
+}
+
+.analysis-sev-pill.medium {
+  background: rgba(246, 166, 92, 0.18);
+  color: #f6a65c;
+}
+
+.analysis-sev-pill.low,
+.analysis-sev-pill.info {
+  background: rgba(84, 169, 239, 0.18);
+  color: #7cc0f8;
+}
+
+.analysis-affected {
+  font-size: 11.5px;
+  color: #9fb0ce;
+}
+
+.analysis-rec-box {
+  background: rgba(53, 211, 154, 0.08);
+  border: 1px solid rgba(53, 211, 154, 0.22);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: #d7f5e9;
+}
+
+.analysis-limitation {
+  color: #7f8ea9;
+  font-size: 11px;
+}
+
+.analysis-cost-banner {
+  display: flex;
+  justify-content: space-between;
+  background: #0e1627;
+  border: 1px solid #263450;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.analysis-cost-banner small {
+  display: block;
+  font-size: 10px;
+  color: #8c9bb8;
+}
+
+.analysis-cost-banner strong {
+  font-size: 16px;
+  color: #35d39a;
+}
+
+.analysis-disclaimer {
+  font-size: 11.5px;
+  color: #96a4bf;
+  margin-bottom: 10px;
+}
+
+.analysis-cost-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  background: #0e1627;
+  border: 1px solid #222f49;
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+
+.analysis-cost-row small {
+  display: block;
+  color: #8a99b5;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.analysis-cost-amount {
+  color: #35d39a;
+  font-weight: 700;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
