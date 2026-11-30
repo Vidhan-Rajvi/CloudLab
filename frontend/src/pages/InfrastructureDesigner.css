@@ -1636,3 +1636,121 @@
   color: #8f9bb3;
   font-size: 9px;
 }
+
+
+/* =========================================
+   MODULE 9.9.2 - HISTORY TIMELINE POPOVER
+========================================= */
+
+.history-dropdown-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.history-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 65;
+  width: 310px;
+  max-height: 410px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 12px;
+  background: #111a2c;
+  color: #e8edf8;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+}
+
+.history-popover-header {
+  padding: 13px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.history-popover-header h4 {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #f4f7ff;
+}
+
+.history-popover-controls {
+  padding: 9px 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.history-timeline-list {
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-item {
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #e8edf8;
+  text-align: left;
+  cursor: pointer;
+}
+
+.history-item.present {
+  border-color: #8b7cff;
+  background: rgba(139, 124, 255, 0.14);
+}
+
+.history-item.future {
+  opacity: 0.72;
+}
+
+.history-item-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-item-top strong {
+  font-size: 11px;
+  color: #f4f7ff;
+}
+
+.history-badge {
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 700;
+  background: rgba(148, 163, 184, 0.16);
+  color: #b7c2d8;
+}
+
+.history-badge.present {
+  background: rgba(53, 211, 154, 0.18);
+  color: #35d39a;
+}
+
+.history-badge.future {
+  background: rgba(246, 166, 92, 0.18);
+  color: #f6a65c;
+}
+
+.history-item small {
+  color: #8895ae;
+  font-size: 9px;
+}

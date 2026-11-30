@@ -20,6 +20,15 @@ import ConfigurationPanel from '../components/ConfigurationPanel'
 import ValidationPanel from '../components/ValidationPanel'
 import ImportPreviewModal from '../components/ImportPreviewModal'
 import TemplateLibraryModal from '../components/TemplateLibraryModal'
+import DesignHistoryPanel from '../components/DesignHistoryPanel'
+import {
+  createHistoryEntry,
+  createInitialHistoryState,
+  jumpToHistoryIndex,
+  pushHistoryEntry,
+  redoHistory,
+  undoHistory,
+} from '../utils/designHistory'
 import {
   createArchitectureDocument,
   downloadArchitectureJSON,
@@ -183,6 +192,20 @@ function DesignerCanvas() {
   const [exportingFormat, setExportingFormat] = useState('')
   const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false)
 
+  // Module 9.9.2 — Undo/Redo & session history state
+  const [historyState, setHistoryState] = useState(() =>
+    createInitialHistoryState(
+      createHistoryEntry({
+        label: 'Initial architecture canvas',
+        name: 'Untitled Architecture',
+        description: '',
+        nodes: buildInitialNodes(),
+        edges: [],
+      }),
+    ),
+  )
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false)
+
   const nextNodeId = useRef(1)
   const fileInputRef = useRef(null)
   const canvasContainerRef = useRef(null)
@@ -192,6 +215,130 @@ function DesignerCanvas() {
   const showFeedback = useCallback((type, message) => {
     setFeedback({ type, message })
   }, [])
+
+  const recordHistory = useCallback(
+    (label, nextNodes, nextEdges, nextName = designName, nextDescription = designDescription) => {
+      setHistoryState((prev) =>
+        pushHistoryEntry(
+          prev,
+          createHistoryEntry({
+            label,
+            name: nextName,
+            description: nextDescription,
+            nodes: nextNodes,
+            edges: nextEdges,
+          }),
+        ),
+      )
+    },
+    [designDescription, designName],
+  )
+
+  const resetHistory = useCallback(
+    (label, nextNodes, nextEdges, nextName, nextDescription) => {
+      setHistoryState(
+        createInitialHistoryState(
+          createHistoryEntry({
+            label,
+            name: nextName,
+            description: nextDescription,
+            nodes: nextNodes,
+            edges: nextEdges,
+          }),
+        ),
+      )
+    },
+    [],
+  )
+
+  const restoreHistorySnapshot = useCallback(
+    (entry, actionMessage) => {
+      if (!entry) return
+      const restoredNodes = (entry.nodes || []).map((node) => ({
+        ...node,
+        type: node.type || 'infrastructure',
+        selected: false,
+        data: { ...node.data, validationStatus: null },
+      }))
+      const restoredEdges = (entry.edges || []).map((edge) => ({
+        ...edge,
+        selected: false,
+      }))
+      setConfiguringNodeId(null)
+      setValidationResult(null)
+      setIsValidationOpen(false)
+      setNodes(restoredNodes)
+      setEdges(restoredEdges)
+      setDesignName(entry.name)
+      setDesignDescription(entry.description || '')
+      showFeedback('success', actionMessage)
+    },
+    [setEdges, setNodes, showFeedback],
+  )
+
+  const handleUndo = useCallback(() => {
+    setHistoryState((prev) => {
+      if (!prev || prev.past.length === 0) return prev
+      const next = undoHistory(prev)
+      restoreHistorySnapshot(next.present, `Undid: ${prev.present.label}`)
+      return next
+    })
+  }, [restoreHistorySnapshot])
+
+  const handleRedo = useCallback(() => {
+    setHistoryState((prev) => {
+      if (!prev || prev.future.length === 0) return prev
+      const next = redoHistory(prev)
+      restoreHistorySnapshot(next.present, `Redid: ${next.present.label}`)
+      return next
+    })
+  }, [restoreHistorySnapshot])
+
+  const handleJumpToHistory = useCallback(
+    (timelineIndex) => {
+      setHistoryState((prev) => {
+        const next = jumpToHistoryIndex(prev, timelineIndex)
+        if (next !== prev && next.present) {
+          restoreHistorySnapshot(
+            next.present,
+            `Restored state: ${next.present.label}`,
+          )
+        }
+        return next
+      })
+      setIsHistoryOpen(false)
+    },
+    [restoreHistorySnapshot],
+  )
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      const target = event.target
+      const isEditable =
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      if (isEditable) return
+
+      const mod = event.ctrlKey || event.metaKey
+      if (!mod) return
+
+      if (event.key.toLowerCase() === 'z' && !event.shiftKey) {
+        event.preventDefault()
+        handleUndo()
+      } else if (
+        event.key.toLowerCase() === 'y' ||
+        (event.key.toLowerCase() === 'z' && event.shiftKey)
+      ) {
+        event.preventDefault()
+        handleRedo()
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [handleRedo, handleUndo])
 
   const applyValidationHighlights = useCallback(
     (result) => {
@@ -328,10 +475,12 @@ function DesignerCanvas() {
         },
       }
 
-      setNodes((currentNodes) => [...currentNodes, newNode])
+      const nextNodes = [...nodes, newNode]
+      setNodes(nextNodes)
+      recordHistory(`Added ${template.label}`, nextNodes, edges)
       setFeedback(null)
     },
-    [nodes.length, setNodes],
+    [edges, nodes, recordHistory, setNodes],
   )
 
   const onDragStart = useCallback((event, component) => {
@@ -398,45 +547,54 @@ function DesignerCanvas() {
         label: validation.label,
       }
 
-      setEdges((currentEdges) => addEdge(newEdge, currentEdges))
+      const nextEdges = addEdge(newEdge, edges)
+      setEdges(nextEdges)
+      recordHistory(
+        `Connected ${sourceNode.data.label} → ${targetNode.data.label}`,
+        nodes,
+        nextEdges,
+      )
       showFeedback(
         'success',
         `Connected ${sourceNode.data.label} → ${targetNode.data.label} (${validation.label}).`,
       )
     },
-    [edges, nodes, setEdges, showFeedback],
+    [edges, nodes, recordHistory, setEdges, showFeedback],
   )
 
   const duplicateSelected = useCallback(() => {
-    setNodes((currentNodes) => {
-      const selectedNodes = currentNodes.filter((node) => node.selected)
+    const selectedNodes = nodes.filter((node) => node.selected)
+    if (!selectedNodes.length) return
 
-      if (!selectedNodes.length) return currentNodes
+    const copies = selectedNodes.map((node) => ({
+      ...node,
+      id: `${node.id}-copy-${Date.now()}-${nextNodeId.current++}`,
+      position: {
+        x: node.position.x + 45,
+        y: node.position.y + 45,
+      },
+      selected: false,
+      data: {
+        ...node.data,
+        validationStatus: null,
+        config: node.data.config ? { ...node.data.config } : undefined,
+      },
+    }))
 
-      const copies = selectedNodes.map((node) => ({
+    const nextNodes = [
+      ...nodes.map((node) => ({
         ...node,
-        id: `${node.id}-copy-${Date.now()}-${nextNodeId.current++}`,
-        position: {
-          x: node.position.x + 45,
-          y: node.position.y + 45,
-        },
         selected: false,
-        data: {
-          ...node.data,
-          validationStatus: null,
-          config: node.data.config ? { ...node.data.config } : undefined,
-        },
-      }))
-
-      return [
-        ...currentNodes.map((node) => ({
-          ...node,
-          selected: false,
-        })),
-        ...copies,
-      ]
-    })
-  }, [setNodes])
+      })),
+      ...copies,
+    ]
+    setNodes(nextNodes)
+    recordHistory(
+      `Duplicated ${copies.length} resource${copies.length > 1 ? 's' : ''}`,
+      nextNodes,
+      edges,
+    )
+  }, [edges, nodes, recordHistory, setNodes])
 
   const deleteSelected = useCallback(() => {
     const selectedNodeIds = new Set(
@@ -457,6 +615,11 @@ function DesignerCanvas() {
       )
       setNodes(nextNodes)
       setEdges(nextEdges)
+      recordHistory(
+        `Deleted ${selectedNodeIds.size} resource${selectedNodeIds.size > 1 ? 's' : ''}`,
+        nextNodes,
+        nextEdges,
+      )
       if (isValidationOpen) {
         runDesignValidation(nextNodes, nextEdges, false)
       }
@@ -464,11 +627,14 @@ function DesignerCanvas() {
     }
 
     const nextEdges = edges.filter((edge) => !edge.selected)
-    setEdges(nextEdges)
+    if (nextEdges.length !== edges.length) {
+      setEdges(nextEdges)
+      recordHistory('Deleted connection', nodes, nextEdges)
+    }
     if (isValidationOpen) {
       runDesignValidation(nodes, nextEdges, false)
     }
-  }, [configuringNodeId, edges, isValidationOpen, nodes, runDesignValidation, setEdges, setNodes])
+  }, [configuringNodeId, edges, isValidationOpen, nodes, recordHistory, runDesignValidation, setEdges, setNodes])
 
   const handleSaveNodeConfig = useCallback(
     (nodeId, updatedData) => {
@@ -485,6 +651,7 @@ function DesignerCanvas() {
       )
       setNodes(nextNodes)
       setConfiguringNodeId(null)
+      recordHistory(`Configured ${updatedData.label}`, nextNodes, edges)
 
       if (isValidationOpen) {
         runDesignValidation(nextNodes, edges, false)
@@ -492,7 +659,7 @@ function DesignerCanvas() {
         showFeedback('success', `Updated configuration for ${updatedData.label}.`)
       }
     },
-    [edges, isValidationOpen, nodes, runDesignValidation, setNodes, showFeedback],
+    [edges, isValidationOpen, nodes, recordHistory, runDesignValidation, setNodes, showFeedback],
   )
 
   // Phase 9.6 — Save, Load, Update, New & Delete handlers
@@ -578,6 +745,13 @@ function DesignerCanvas() {
       setActiveDesignId(design.id)
       setDesignName(design.name)
       setDesignDescription(design.description || '')
+      resetHistory(
+        `Loaded "${design.name}"`,
+        restoredNodes,
+        restoredEdges,
+        design.name,
+        design.description || '',
+      )
       setIsDesignModalOpen(false)
       showFeedback(
         'success',
@@ -722,6 +896,13 @@ function DesignerCanvas() {
       setActiveDesignId(null)
       setDesignName(name)
       setDesignDescription(description)
+      resetHistory(
+        `Imported "${name}"`,
+        importedNodes,
+        importedEdges,
+        name,
+        description,
+      )
       setImportPreviewResult(null)
       setImportFileName('')
 
@@ -758,6 +939,13 @@ function DesignerCanvas() {
     setActiveDesignId(null)
     setDesignName(name)
     setDesignDescription(description)
+    resetHistory(
+      `Loaded blueprint "${name}"`,
+      tplNodes,
+      tplEdges,
+      name,
+      description,
+    )
     setIsTemplateModalOpen(false)
 
     showFeedback(
@@ -771,11 +959,19 @@ function DesignerCanvas() {
     setConfiguringNodeId(null)
     setValidationResult(null)
     setIsValidationOpen(false)
-    setNodes(buildInitialNodes())
+    const freshNodes = buildInitialNodes()
+    setNodes(freshNodes)
     setEdges([])
     setActiveDesignId(null)
     setDesignName('Untitled Architecture')
     setDesignDescription('')
+    resetHistory(
+      'Started new design canvas',
+      freshNodes,
+      [],
+      'Untitled Architecture',
+      '',
+    )
     setIsDesignModalOpen(false)
     showFeedback('success', 'Started a fresh design canvas.')
     setTimeout(() => fitView({ padding: 0.2, duration: 300 }), 60)
@@ -1082,6 +1278,46 @@ function DesignerCanvas() {
             <div className="canvas-actions">
               <button
                 type="button"
+                className="canvas-action secondary"
+                onClick={handleUndo}
+                disabled={historyState.past.length === 0}
+                title="Undo last change (Ctrl+Z)"
+              >
+                ↶ Undo
+              </button>
+
+              <button
+                type="button"
+                className="canvas-action secondary"
+                onClick={handleRedo}
+                disabled={historyState.future.length === 0}
+                title="Redo change (Ctrl+Y)"
+              >
+                ↷ Redo
+              </button>
+
+              <div className="history-dropdown-wrap">
+                <button
+                  type="button"
+                  className="canvas-action secondary"
+                  onClick={() => setIsHistoryOpen((open) => !open)}
+                  title="Inspect and restore session history"
+                >
+                  History ({historyState.past.length + 1})
+                </button>
+
+                <DesignHistoryPanel
+                  isOpen={isHistoryOpen}
+                  historyState={historyState}
+                  onUndo={handleUndo}
+                  onRedo={handleRedo}
+                  onJumpTo={handleJumpToHistory}
+                  onClose={() => setIsHistoryOpen(false)}
+                />
+              </div>
+
+              <button
+                type="button"
                 className="canvas-action validate"
                 onClick={() => runDesignValidation(nodes, edges, true)}
                 title="Validate architecture nodes, configurations, and connections"
@@ -1155,6 +1391,13 @@ function DesignerCanvas() {
                 edges={edges}
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
+                onNodeDragStop={(_event, movedNode) =>
+                  recordHistory(
+                    `Moved ${movedNode?.data?.label || 'resource'}`,
+                    nodes,
+                    edges,
+                  )
+                }
                 onConnect={onConnect}
                 nodeTypes={nodeTypes}
                 defaultEdgeOptions={defaultEdgeOptions}
