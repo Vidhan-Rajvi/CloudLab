@@ -19,13 +19,17 @@ import InfrastructureNode from '../components/InfrastructureNode'
 import ConfigurationPanel from '../components/ConfigurationPanel'
 import ValidationPanel from '../components/ValidationPanel'
 import ImportPreviewModal from '../components/ImportPreviewModal'
+import TemplateLibraryModal from '../components/TemplateLibraryModal'
 import {
   createArchitectureDocument,
   downloadArchitectureJSON,
   downloadArchitecturePNG,
   downloadArchitectureSVG,
 } from '../utils/architectureExport'
-import { parseArchitectureJSON } from '../utils/architectureImport'
+import {
+  parseArchitectureJSON,
+  validateArchitectureDocument,
+} from '../utils/architectureImport'
 import {
   COMPONENT_CATALOG,
   COMPONENT_CATEGORIES,
@@ -177,6 +181,7 @@ function DesignerCanvas() {
   const [isImporting, setIsImporting] = useState(false)
   const [isExportMenuOpen, setIsExportMenuOpen] = useState(false)
   const [exportingFormat, setExportingFormat] = useState('')
+  const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false)
 
   const nextNodeId = useRef(1)
   const fileInputRef = useRef(null)
@@ -730,6 +735,38 @@ function DesignerCanvas() {
     }
   }
 
+  // Module 9.9.1 — Load starter blueprint safely as an unsaved draft
+  const handleLoadTemplate = (template) => {
+    const validation = validateArchitectureDocument(template.document)
+    if (!validation.valid || !validation.architecture) {
+      showFeedback(
+        'error',
+        validation.errors?.[0]?.message ||
+          'Selected template failed structure validation.',
+      )
+      return
+    }
+
+    const { name, description, nodes: tplNodes, edges: tplEdges } =
+      validation.architecture
+
+    setConfiguringNodeId(null)
+    setValidationResult(null)
+    setIsValidationOpen(false)
+    setNodes(tplNodes)
+    setEdges(tplEdges)
+    setActiveDesignId(null)
+    setDesignName(name)
+    setDesignDescription(description)
+    setIsTemplateModalOpen(false)
+
+    showFeedback(
+      'success',
+      `Loaded blueprint "${name}" as an unsaved draft (${tplNodes.length} resources, ${tplEdges.length} connections).`,
+    )
+    setTimeout(() => fitView({ padding: 0.2, duration: 300 }), 60)
+  }
+
   const handleStartNewDesign = () => {
     setConfiguringNodeId(null)
     setValidationResult(null)
@@ -801,6 +838,15 @@ function DesignerCanvas() {
             onChange={handleImportFileSelected}
             aria-label="Import architecture JSON file"
           />
+
+          <button
+            type="button"
+            className="canvas-action secondary"
+            onClick={() => setIsTemplateModalOpen(true)}
+            title="Browse prebuilt cloud architecture templates"
+          >
+            Templates
+          </button>
 
           <button
             type="button"
@@ -1378,6 +1424,12 @@ function DesignerCanvas() {
         onConfirm={handleConfirmImport}
         onCancel={handleCancelImport}
         importing={isImporting}
+      />
+
+      <TemplateLibraryModal
+        isOpen={isTemplateModalOpen}
+        onLoadTemplate={handleLoadTemplate}
+        onClose={() => setIsTemplateModalOpen(false)}
       />
     </div>
   )
