@@ -5,6 +5,7 @@ import {
   fetchLiveness,
 } from './services/api'
 import InfrastructureDesigner from './pages/InfrastructureDesigner'
+import PublicArchitectureViewer from './pages/PublicArchitectureViewer'
 import './App.css'
 
 const navigation = [
@@ -446,8 +447,14 @@ function Dashboard() {
 }
 
 function App() {
-  const isDesigner = window.location.pathname === '/designer'
+  const pathname = window.location.pathname
 
+  if (pathname.startsWith('/shared/')) {
+    const token = decodeURIComponent(pathname.slice('/shared/'.length))
+    return <PublicArchitectureViewer token={token} />
+  }
+
+  const isDesigner = pathname === '/designer'
   return isDesigner ? <InfrastructureDesigner /> : <Dashboard />
 }
 

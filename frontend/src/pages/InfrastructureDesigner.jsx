@@ -22,6 +22,8 @@ import ImportPreviewModal from '../components/ImportPreviewModal'
 import TemplateLibraryModal from '../components/TemplateLibraryModal'
 import DesignHistoryPanel from '../components/DesignHistoryPanel'
 import DraftRecoveryBanner from '../components/DraftRecoveryBanner'
+import ShareManagementModal from '../components/ShareManagementModal'
+import DeploymentManagerModal from '../components/DeploymentManagerModal'
 import {
   clearLocalDraft,
   isDraftMeaningful,
@@ -217,6 +219,8 @@ function DesignerCanvas() {
   const [autoSaveStatus, setAutoSaveStatus] = useState('idle')
   const [lastDraftSavedAt, setLastDraftSavedAt] = useState(null)
   const [recoverableDraft, setRecoverableDraft] = useState(null)
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false)
+  const [isDeployModalOpen, setIsDeployModalOpen] = useState(false)
   const hasMountedAutoSaveRef = useRef(false)
 
   const nextNodeId = useRef(1)
@@ -1155,6 +1159,37 @@ function DesignerCanvas() {
           <button
             type="button"
             className="canvas-action secondary"
+            onClick={() => {
+              if (!activeDesignId) {
+                showFeedback('error', 'Save your architecture first before generating a share link.')
+                openModal('save')
+                return
+              }
+              setIsShareModalOpen(true)
+            }}
+          >
+            Share
+          </button>
+
+          <button
+            type="button"
+            className="canvas-action secondary"
+            onClick={() => {
+              if (!activeDesignId) {
+                showFeedback('error', 'Save your architecture first before preparing a deployment plan.')
+                openModal('save')
+                return
+              }
+              runDesignValidation(nodes, edges, false)
+              setIsDeployModalOpen(true)
+            }}
+          >
+            Deploy
+          </button>
+
+          <button
+            type="button"
+            className="canvas-action secondary"
             onClick={() => setIsTemplateModalOpen(true)}
             title="Browse prebuilt cloud architecture templates"
           >
@@ -1606,7 +1641,7 @@ function DesignerCanvas() {
               Canvas ready · {edges.length} connection{edges.length === 1 ? '' : 's'}
             </span>
             <span>Connect · Configure · Validate · Export · Import</span>
-            <span>Phase 9.9 · Templates · History · Draft Recovery</span>
+            <span>Phase 9.10 · Sharing · Collaboration · Deployment Engine</span>
           </div>
         </main>
       </div>
@@ -1792,6 +1827,21 @@ function DesignerCanvas() {
         onConfirm={handleConfirmImport}
         onCancel={handleCancelImport}
         importing={isImporting}
+      />
+
+      <ShareManagementModal
+        isOpen={isShareModalOpen}
+        designId={activeDesignId}
+        designName={designName}
+        onClose={() => setIsShareModalOpen(false)}
+      />
+
+      <DeploymentManagerModal
+        isOpen={isDeployModalOpen}
+        designId={activeDesignId}
+        designName={designName}
+        validationResult={validationResult}
+        onClose={() => setIsDeployModalOpen(false)}
       />
 
       <TemplateLibraryModal

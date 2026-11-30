@@ -65,3 +65,60 @@ export const deleteDesign = (designId) =>
   apiRequest(`/designs/${designId}`, {
     method: 'DELETE',
   })
+
+
+// Phase 9.10 Module A — Architecture Sharing API
+export const fetchDesignShares = (designId) =>
+  apiRequest(`/designs/${designId}/shares`)
+
+export const createDesignShare = (designId, payload = { permission: 'viewer', expires_in_hours: 168 }) =>
+  apiRequest(`/designs/${designId}/shares`, {
+    method: 'POST',
+    body: payload,
+  })
+
+export const revokeDesignShare = (designId, shareId) =>
+  apiRequest(`/designs/${designId}/shares/${shareId}`, {
+    method: 'DELETE',
+  })
+
+export const fetchSharedArchitecture = (token) =>
+  apiRequest(`/shared/${encodeURIComponent(token)}`)
+
+
+// Phase 9.10 Module B — Controlled Deployment Engine API
+export const createDeploymentRequest = (payload) =>
+  apiRequest('/deployments', {
+    method: 'POST',
+    body: payload,
+  })
+
+export const approveDeploymentJob = (jobId, payload = { confirm_plan: true }) =>
+  apiRequest(`/deployments/${jobId}/approve`, {
+    method: 'POST',
+    body: payload,
+  })
+
+export const rejectDeploymentJob = (jobId) =>
+  apiRequest(`/deployments/${jobId}/reject`, {
+    method: 'POST',
+    body: {},
+  })
+
+export const cancelDeploymentJob = (jobId) =>
+  apiRequest(`/deployments/${jobId}/cancel`, {
+    method: 'POST',
+    body: {},
+  })
+
+export const retryDeploymentJob = (jobId) =>
+  apiRequest(`/deployments/${jobId}/retry`, {
+    method: 'POST',
+    body: {},
+  })
+
+export const fetchDeployments = (designId = null) =>
+  apiRequest(designId ? `/deployments?design_id=${designId}` : '/deployments')
+
+export const fetchDeploymentById = (jobId) =>
+  apiRequest(`/deployments/${jobId}`)

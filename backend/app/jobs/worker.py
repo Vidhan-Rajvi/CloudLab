@@ -25,8 +25,82 @@ MAX_RETRIES = 3
 METRICS_PORT = 9100
 
 
+
+
+def process_deployment_task(payload: dict):
+    from datetime import datetime, timezone
+    from config.session import SessionLocal
+    from app.models import DeploymentJob
+    from app.services.deployment_engine import (
+        execute_controlled_docker_deployment,
+        make_log_entry,
+    )
+
+    deployment_job_id = payload.get("deployment_job_id")
+    if not deployment_job_id:
+        raise ValueError("Missing deployment_job_id in deployment worker payload.")
+
+    db = SessionLocal()
+    try:
+        job = db.query(DeploymentJob).filter(DeploymentJob.id == deployment_job_id).first()
+        if not job:
+            raise ValueError(f"DeploymentJob #{deployment_job_id} not found in PostgreSQL.")
+
+        if job.status in {"cancelled", "rejected"}:
+            return {"status": "skipped", "reason": f"Deployment job #{deployment_job_id} was {job.status}."}
+
+        if job.approved_at is None:
+            raise PermissionError(f"DeploymentJob #{deployment_job_id} lacks explicit owner approval.")
+
+        logs = list(job.logs or [])
+        logs.append(
+            make_log_entry(
+                "INFO",
+                "worker_started",
+                "Background worker picked up deployment job from Redis queue.",
+            )
+        )
+        job.status = "running"
+        job.started_at = datetime.now(timezone.utc)
+        job.logs = logs
+        db.commit()
+
+        def append_log(entry: dict):
+            current_logs = list(job.logs or [])
+            current_logs.append(entry)
+            job.logs = current_logs
+            db.commit()
+
+        try:
+            result = execute_controlled_docker_deployment(
+                job_id=job.id,
+                approved_spec=job.approved_spec or {},
+                simulate_failure=bool(payload.get("simulate_failure", False)),
+                on_log=append_log,
+            )
+            job.status = "succeeded"
+            job.error_message = None
+            job.completed_at = datetime.now(timezone.utc)
+            db.commit()
+            return result
+        except Exception as exec_err:
+            err_logs = list(job.logs or [])
+            err_logs.append(make_log_entry("ERROR", "failed", str(exec_err)))
+            job.status = "failed"
+            job.error_message = str(exec_err)
+            job.completed_at = datetime.now(timezone.utc)
+            job.logs = err_logs
+            db.commit()
+            raise
+    finally:
+        db.close()
+
+
 def process_task(payload: dict):
     task_type = payload.get("task", "default")
+
+    if task_type == "deploy_architecture":
+        return process_deployment_task(payload)
 
     if task_type == "fail":
         raise ValueError("Simulated task failure for retry mechanism testing.")

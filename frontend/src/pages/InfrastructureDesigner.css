@@ -1834,3 +1834,272 @@
   align-items: center;
   gap: 8px;
 }
+
+
+/* =========================================
+   PHASE 9.10 - SHARING, VIEWER & DEPLOYMENT
+========================================= */
+
+.share-modal {
+  max-width: 660px;
+}
+
+.deployment-modal {
+  max-width: 880px;
+}
+
+.share-controls-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.share-generated-box {
+  padding: 12px;
+  border: 1px solid rgba(53, 211, 154, 0.35);
+  border-radius: 10px;
+  background: rgba(53, 211, 154, 0.08);
+}
+
+.share-generated-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: #35d39a;
+  margin-bottom: 6px;
+}
+
+.share-generated-row {
+  display: flex;
+  gap: 8px;
+}
+
+.share-generated-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #0d1526;
+  color: #f4f7ff;
+  font-size: 11px;
+}
+
+.share-list-section {
+  padding: 0 20px 20px;
+}
+
+.share-list-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #93a1bc;
+  margin-bottom: 8px;
+}
+
+.share-status-pill,
+.deploy-status-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 700;
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+.share-status-pill.active,
+.deploy-status-pill.succeeded {
+  background: rgba(53, 211, 154, 0.16);
+  color: #35d39a;
+}
+
+.share-status-pill.revoked,
+.share-status-pill.expired,
+.deploy-status-pill.failed,
+.deploy-status-pill.rejected {
+  background: rgba(255, 107, 122, 0.16);
+  color: #ff8992;
+}
+
+.deploy-status-pill.pending_approval,
+.deploy-status-pill.queued,
+.deploy-status-pill.running {
+  background: rgba(246, 166, 92, 0.18);
+  color: #f6a65c;
+}
+
+.deploy-readiness-bar {
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.55);
+  font-size: 12px;
+}
+
+.deploy-gate-ok {
+  color: #35d39a;
+  font-weight: 600;
+}
+
+.deploy-gate-error {
+  color: #ff8992;
+  font-weight: 600;
+}
+
+.deploy-modal-grid {
+  padding: 16px 20px 20px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.deploy-job-card {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.deploy-job-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deploy-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.deploy-detail-header strong {
+  display: block;
+  font-size: 13px;
+  color: #f4f7ff;
+}
+
+.deploy-detail-header small {
+  color: #8895ae;
+  font-size: 10px;
+}
+
+.deploy-spec-box,
+.deploy-approval-box,
+.deploy-logs-box {
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.deploy-service-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.deploy-confirm-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  color: #dce4f5;
+  margin-bottom: 10px;
+}
+
+.deploy-log-stream {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+}
+
+.deploy-log-line {
+  display: flex;
+  gap: 8px;
+  color: #cbd5e1;
+}
+
+.deploy-log-line.error {
+  color: #ff8992;
+}
+
+.deploy-log-line.warn {
+  color: #f6a65c;
+}
+
+.log-ts {
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.log-step {
+  color: #8b7cff;
+  white-space: nowrap;
+}
+
+.shared-viewer-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+}
+
+.shared-viewer-state {
+  margin: auto;
+  max-width: 460px;
+  padding: 28px;
+  text-align: center;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  background: #111a2c;
+}
+
+.shared-viewer-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shared-viewer-banner {
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+  background: #111a2c;
+}
+
+.shared-viewer-banner strong {
+  display: block;
+  font-size: 13px;
+}
+
+.shared-viewer-banner span,
+.shared-viewer-banner small {
+  color: #93a1bc;
+  font-size: 11px;
+}
+
+.shared-viewer-canvas-grid {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  min-height: 72vh;
+}
+
+.shared-stage {
+  flex: 1;
+  min-height: 72vh;
+}
