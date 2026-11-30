@@ -2103,3 +2103,288 @@
   flex: 1;
   min-height: 72vh;
 }
+
+
+/* =========================================
+   PHASE 10 - INFRASTRUCTURE SIMULATION ENGINE
+========================================= */
+
+.simulation-drawer {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  bottom: 38px;
+  width: 410px;
+  max-width: calc(100vw - 32px);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(139, 124, 255, 0.35);
+  border-radius: 14px;
+  background: rgba(13, 21, 38, 0.97);
+  box-shadow: 0 22px 48px rgba(3, 7, 18, 0.72);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.sim-lifecycle-bar {
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.75);
+}
+
+.sim-status-group,
+.sim-control-buttons,
+.sim-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-lifecycle-pill,
+.sim-health-pill,
+.sim-res-state {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+.sim-lifecycle-pill.running,
+.sim-health-pill.healthy,
+.sim-res-state.running,
+.sim-res-state.available,
+.sim-res-state.connected {
+  background: rgba(53, 211, 154, 0.16);
+  color: #35d39a;
+}
+
+.sim-lifecycle-pill.paused,
+.sim-health-pill.degraded,
+.sim-res-state.starting,
+.sim-res-state.unreachable {
+  background: rgba(246, 166, 92, 0.18);
+  color: #f6a65c;
+}
+
+.sim-health-pill.failed,
+.sim-res-state.failed,
+.sim-res-state.stopped,
+.sim-res-state.disconnected {
+  background: rgba(255, 107, 122, 0.16);
+  color: #ff8992;
+}
+
+.sim-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: #0d1526;
+}
+
+.sim-tabs button {
+  padding: 9px 8px;
+  border: none;
+  background: transparent;
+  color: #93a1bc;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.sim-tabs button.active {
+  color: #f4f7ff;
+  border-bottom-color: #8b7cff;
+  background: rgba(139, 124, 255, 0.08);
+}
+
+.sim-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-card {
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sim-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.full-width {
+  width: 100%;
+  justify-content: center;
+}
+
+.sim-trace-box {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 11px;
+}
+
+.sim-trace-box.success {
+  border-color: rgba(53, 211, 154, 0.4);
+  background: rgba(53, 211, 154, 0.08);
+}
+
+.sim-trace-box.failed,
+.sim-trace-box.invalid {
+  border-color: rgba(255, 107, 122, 0.4);
+  background: rgba(255, 107, 122, 0.08);
+}
+
+.sim-trace-box p {
+  margin: 4px 0;
+  color: #cbd5e1;
+}
+
+.sim-hop-list {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  color: #35d39a;
+}
+
+.sim-resource-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sim-resource-row {
+  padding: 8px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 8px;
+  background: #0d1526;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sim-resource-row strong {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.sim-whatif-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.sim-whatif-banner {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.sim-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sim-compare-col {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: #0d1526;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sim-compare-col small {
+  font-size: 8px;
+  color: #93a1bc;
+}
+
+.sim-compare-col strong {
+  font-size: 13px;
+}
+
+.sim-compare-col span {
+  font-size: 10px;
+  color: #cbd5e1;
+}
+
+.sim-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.sim-metric-tile {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: #0d1526;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sim-metric-tile span {
+  font-size: 9px;
+  color: #93a1bc;
+}
+
+.sim-metric-tile strong {
+  font-size: 15px;
+}
+
+.sim-metric-tile.ok strong {
+  color: #35d39a;
+}
+
+.sim-metric-tile.err strong {
+  color: #ff8992;
+}
+
+.sim-summary-text {
+  font-size: 11px;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.infra-node.sim-failed,
+.infra-node.sim-stopped {
+  border-color: rgba(255, 107, 122, 0.75) !important;
+  box-shadow: 0 0 0 2px rgba(255, 107, 122, 0.25);
+}
+
+.infra-node.sim-unreachable {
+  border-color: rgba(246, 166, 92, 0.75) !important;
+}
+
+.infra-node.sim-traffic-node {
+  border-color: rgba(53, 211, 154, 0.85) !important;
+  box-shadow: 0 0 0 2px rgba(53, 211, 154, 0.28);
+}

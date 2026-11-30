@@ -3,7 +3,9 @@ import { summarizeConfig } from '../utils/componentSchemas'
 
 function InfrastructureNode({ data, selected }) {
   const isConfigured = Boolean(data.configured)
-  const validationStatus = data.validationStatus || null
+  const validationStatus = data.validationStatus
+  const simState = data.simState
+  const isTrafficActive = Boolean(data.isTrafficActive)
   const summary = data.config
     ? summarizeConfig(data.category, data.config)
     : 'Design component'
