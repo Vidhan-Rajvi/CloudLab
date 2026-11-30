@@ -21,6 +21,13 @@ import ValidationPanel from '../components/ValidationPanel'
 import ImportPreviewModal from '../components/ImportPreviewModal'
 import TemplateLibraryModal from '../components/TemplateLibraryModal'
 import DesignHistoryPanel from '../components/DesignHistoryPanel'
+import DraftRecoveryBanner from '../components/DraftRecoveryBanner'
+import {
+  clearLocalDraft,
+  isDraftMeaningful,
+  loadLocalDraft,
+  saveLocalDraft,
+} from '../utils/draftStorage'
 import {
   createHistoryEntry,
   createInitialHistoryState,
@@ -205,6 +212,12 @@ function DesignerCanvas() {
     ),
   )
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
+
+  // Module 9.9.3 — IndexedDB auto-save & draft recovery state
+  const [autoSaveStatus, setAutoSaveStatus] = useState('idle')
+  const [lastDraftSavedAt, setLastDraftSavedAt] = useState(null)
+  const [recoverableDraft, setRecoverableDraft] = useState(null)
+  const hasMountedAutoSaveRef = useRef(false)
 
   const nextNodeId = useRef(1)
   const fileInputRef = useRef(null)
@@ -703,6 +716,8 @@ function DesignerCanvas() {
       setDesignDescription(saved.description || '')
       setIsDesignModalOpen(false)
       await refreshSavedDesigns()
+      clearLocalDraft().catch(() => {})
+      setAutoSaveStatus('idle')
       showFeedback(
         'success',
         `${activeDesignId && !saveAsNew ? 'Updated' : 'Saved'} design "${saved.name}" (#${saved.id}) in PostgreSQL.`,
@@ -781,6 +796,96 @@ function DesignerCanvas() {
       setBusyDesignId(null)
     }
   }
+
+  // Module 9.9.3 — Check IndexedDB for an existing local draft on startup
+  useEffect(() => {
+    let cancelled = false
+    loadLocalDraft()
+      .then((draft) => {
+        if (!cancelled && isDraftMeaningful(draft)) {
+          setRecoverableDraft(draft)
+        }
+      })
+      .catch(() => {
+        // IndexedDB unavailable in restricted browser mode
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // Module 9.9.3 — Debounced IndexedDB auto-save on canvas/metadata changes
+  useEffect(() => {
+    if (!hasMountedAutoSaveRef.current) {
+      hasMountedAutoSaveRef.current = true
+      return
+    }
+    if (recoverableDraft) return
+
+    setAutoSaveStatus('saving')
+    const timer = window.setTimeout(() => {
+      saveLocalDraft({
+        sourceDesignId: activeDesignId,
+        name: designName,
+        description: designDescription,
+        nodes,
+        edges,
+      })
+        .then((record) => {
+          setAutoSaveStatus('saved')
+          setLastDraftSavedAt(record.savedAt)
+        })
+        .catch(() => {
+          setAutoSaveStatus('error')
+        })
+    }, 900)
+
+    return () => window.clearTimeout(timer)
+  }, [activeDesignId, designDescription, designName, edges, nodes, recoverableDraft])
+
+  const handleRestoreRecoveredDraft = useCallback(() => {
+    if (!recoverableDraft) return
+    const restoredNodes = (recoverableDraft.nodes || []).map((node) => ({
+      ...node,
+      type: node.type || 'infrastructure',
+      selected: false,
+    }))
+    const restoredEdges = (recoverableDraft.edges || []).map((edge) => ({
+      ...edge,
+      selected: false,
+    }))
+
+    setConfiguringNodeId(null)
+    setValidationResult(null)
+    setIsValidationOpen(false)
+    setNodes(restoredNodes)
+    setEdges(restoredEdges)
+    setActiveDesignId(null)
+    setDesignName(recoverableDraft.name || 'Recovered Architecture')
+    setDesignDescription(recoverableDraft.description || '')
+    resetHistory(
+      `Recovered draft "${recoverableDraft.name}"`,
+      restoredNodes,
+      restoredEdges,
+      recoverableDraft.name || 'Recovered Architecture',
+      recoverableDraft.description || '',
+    )
+    setRecoverableDraft(null)
+    setAutoSaveStatus('saved')
+    setLastDraftSavedAt(recoverableDraft.savedAt || new Date().toISOString())
+    showFeedback(
+      'success',
+      `Recovered local draft "${recoverableDraft.name}" (${restoredNodes.length} resources, ${restoredEdges.length} connections).`,
+    )
+    setTimeout(() => fitView({ padding: 0.2, duration: 300 }), 60)
+  }, [fitView, recoverableDraft, resetHistory, setEdges, setNodes, showFeedback])
+
+  const handleDiscardRecoveredDraft = useCallback(() => {
+    setRecoverableDraft(null)
+    clearLocalDraft().catch(() => {})
+    setAutoSaveStatus('idle')
+    showFeedback('success', 'Discarded previous local draft.')
+  }, [showFeedback])
 
   useEffect(() => {
     if (!isExportMenuOpen) return
@@ -1022,6 +1127,18 @@ function DesignerCanvas() {
             <span className="design-id-pill">Saved #{activeDesignId}</span>
           ) : (
             <span className="design-id-pill unsaved">Unsaved draft</span>
+          )}
+
+          {autoSaveStatus === 'saving' && (
+            <span className="autosave-pill saving">Saving draft...</span>
+          )}
+          {autoSaveStatus === 'saved' && lastDraftSavedAt && (
+            <span className="autosave-pill saved">
+              Draft saved · {new Date(lastDraftSavedAt).toLocaleTimeString()}
+            </span>
+          )}
+          {autoSaveStatus === 'error' && (
+            <span className="autosave-pill error">Draft save failed</span>
           )}
         </div>
 
@@ -1366,6 +1483,14 @@ function DesignerCanvas() {
             </div>
           </div>
 
+          {recoverableDraft && (
+            <DraftRecoveryBanner
+              draft={recoverableDraft}
+              onRestore={handleRestoreRecoveredDraft}
+              onDiscard={handleDiscardRecoveredDraft}
+            />
+          )}
+
           {feedback && (
             <div className={`canvas-feedback ${feedback.type}`} role="status">
               <span>{feedback.message}</span>
@@ -1481,7 +1606,7 @@ function DesignerCanvas() {
               Canvas ready · {edges.length} connection{edges.length === 1 ? '' : 's'}
             </span>
             <span>Connect · Configure · Validate · Export · Import</span>
-            <span>Phase 9.8 · Architecture Export &amp; Import</span>
+            <span>Phase 9.9 · Templates · History · Draft Recovery</span>
           </div>
         </main>
       </div>

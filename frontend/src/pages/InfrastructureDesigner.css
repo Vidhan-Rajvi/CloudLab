@@ -1754,3 +1754,83 @@
   color: #8895ae;
   font-size: 9px;
 }
+
+
+/* =========================================
+   MODULE 9.9.3 - AUTOSAVE & DRAFT RECOVERY
+========================================= */
+
+.autosave-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.autosave-pill.saving {
+  color: #f6a65c;
+  background: rgba(246, 166, 92, 0.12);
+  border-color: rgba(246, 166, 92, 0.28);
+}
+
+.autosave-pill.saved {
+  color: #35d39a;
+  background: rgba(53, 211, 154, 0.12);
+  border-color: rgba(53, 211, 154, 0.28);
+}
+
+.autosave-pill.error {
+  color: #ff8992;
+  background: rgba(255, 107, 122, 0.14);
+  border-color: rgba(255, 107, 122, 0.3);
+}
+
+.draft-recovery-banner {
+  margin-bottom: 10px;
+  padding: 11px 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid rgba(139, 124, 255, 0.35);
+  border-radius: 10px;
+  background: rgba(139, 124, 255, 0.1);
+}
+
+.draft-recovery-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.draft-recovery-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(139, 124, 255, 0.24);
+  color: #cfc7ff;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.draft-recovery-info strong {
+  display: block;
+  font-size: 11px;
+  color: #f4f7ff;
+}
+
+.draft-recovery-info small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: #a5b1c7;
+}
+
+.draft-recovery-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
