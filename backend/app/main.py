@@ -5,7 +5,7 @@ from prometheus_fastapi_instrumentator import Instrumentator
 from sqlalchemy import text
 from config.session import SessionLocal, engine, Base
 from app import models
-from app.routers import users, auth, jobs, health, designs, shares, deployments, simulations
+from app.routers import users, auth, jobs, health, designs, shares, deployments, simulations, analysis
 from config.redis import redis_client
 from app.utils.logger import get_logger
 from app.utils.performance_metrics import register_performance_metrics
@@ -57,6 +57,7 @@ app.include_router(designs.router)
 app.include_router(shares.router)
 app.include_router(deployments.router)
 app.include_router(simulations.router)
+app.include_router(analysis.router)
 
 # Configure Prometheus Metrics Instrumentation
 register_performance_metrics()

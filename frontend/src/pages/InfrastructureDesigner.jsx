@@ -25,6 +25,7 @@ import DraftRecoveryBanner from '../components/DraftRecoveryBanner'
 import ShareManagementModal from '../components/ShareManagementModal'
 import DeploymentManagerModal from '../components/DeploymentManagerModal'
 import SimulationPanel from '../components/SimulationPanel'
+import AnalysisPanel from '../components/AnalysisPanel'
 import {
   clearLocalDraft,
   isDraftMeaningful,
@@ -223,6 +224,7 @@ function DesignerCanvas() {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false)
   const [isDeployModalOpen, setIsDeployModalOpen] = useState(false)
   const [isSimulationOpen, setIsSimulationOpen] = useState(false)
+  const [isAnalysisOpen, setIsAnalysisOpen] = useState(false)
   const [simulationSession, setSimulationSession] = useState(null)
   const hasMountedAutoSaveRef = useRef(false)
 
@@ -1245,6 +1247,17 @@ function DesignerCanvas() {
 
           <button
             type="button"
+            className={`canvas-action ${isAnalysisOpen ? 'primary' : 'secondary'}`}
+            onClick={() => {
+              setIsSimulationOpen(false)
+              setIsAnalysisOpen((prev) => !prev)
+            }}
+          >
+            Analyze
+          </button>
+
+          <button
+            type="button"
             className="canvas-action secondary"
             onClick={() => {
               if (!activeDesignId) {
@@ -1914,6 +1927,28 @@ function DesignerCanvas() {
         onConfirm={handleConfirmImport}
         onCancel={handleCancelImport}
         importing={isImporting}
+      />
+
+      <AnalysisPanel
+        isOpen={isAnalysisOpen}
+        designId={activeDesignId}
+        designName={designName}
+        nodes={nodes}
+        edges={edges}
+        simulationSession={simulationSession}
+        onApplyProposedDraft={(draft) => {
+          setActiveDesignId(null)
+          setDesignName(draft.name || `${designName} (HA Hardened Draft)`)
+          setNodes(draft.nodes || [])
+          setEdges(draft.edges || [])
+          setSimulationSession(null)
+          setIsAnalysisOpen(false)
+          showFeedback(
+            'success',
+            'Loaded proposed HA upgrade as a separate unsaved draft. Your original saved design remains untouched.',
+          )
+        }}
+        onClose={() => setIsAnalysisOpen(false)}
       />
 
       <SimulationPanel
