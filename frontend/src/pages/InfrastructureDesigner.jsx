@@ -24,6 +24,7 @@ import DesignHistoryPanel from '../components/DesignHistoryPanel'
 import DraftRecoveryBanner from '../components/DraftRecoveryBanner'
 import ShareManagementModal from '../components/ShareManagementModal'
 import DeploymentManagerModal from '../components/DeploymentManagerModal'
+import SimulationPanel from '../components/SimulationPanel'
 import {
   clearLocalDraft,
   isDraftMeaningful,
@@ -221,6 +222,8 @@ function DesignerCanvas() {
   const [recoverableDraft, setRecoverableDraft] = useState(null)
   const [isShareModalOpen, setIsShareModalOpen] = useState(false)
   const [isDeployModalOpen, setIsDeployModalOpen] = useState(false)
+  const [isSimulationOpen, setIsSimulationOpen] = useState(false)
+  const [simulationSession, setSimulationSession] = useState(null)
   const hasMountedAutoSaveRef = useRef(false)
 
   const nextNodeId = useRef(1)
@@ -1089,6 +1092,82 @@ function DesignerCanvas() {
   const selectedNodes = nodes.filter((node) => node.selected)
   const selectedEdges = edges.filter((edge) => edge.selected)
   const selectedCount = selectedNodes.length
+
+  const simStateMap = useMemo(() => {
+    const map = {}
+    for (const item of simulationSession?.evaluation?.resource_states || []) {
+      map[item.node_id] = item.state
+    }
+    return map
+  }, [simulationSession])
+
+  const trafficNodeSet = useMemo(
+    () => new Set(simulationSession?.evaluation?.traffic_trace?.node_ids || []),
+    [simulationSession],
+  )
+
+  const trafficEdgeSet = useMemo(
+    () => new Set(simulationSession?.evaluation?.traffic_trace?.edge_ids || []),
+    [simulationSession],
+  )
+
+  const simEdgeStatusMap = useMemo(() => {
+    const map = {}
+    for (const item of simulationSession?.evaluation?.edge_results || []) {
+      map[item.edge_id] = item.status
+    }
+    return map
+  }, [simulationSession])
+
+  const simulatedNodes = useMemo(
+    () =>
+      nodes.map((node) => {
+        const simState = simStateMap[node.id] || null
+        const isTrafficActive = trafficNodeSet.has(node.id)
+        if (!simState && !isTrafficActive) return node
+        return {
+          ...node,
+          data: {
+            ...node.data,
+            simState,
+            isTrafficActive,
+          },
+        }
+      }),
+    [nodes, simStateMap, trafficNodeSet],
+  )
+
+  const simulatedEdges = useMemo(
+    () =>
+      edges.map((edge) => {
+        const edgeStatus = simEdgeStatusMap[edge.id]
+        const onTrafficPath = trafficEdgeSet.has(edge.id)
+        if (!edgeStatus && !onTrafficPath) return edge
+
+        let stroke = '#7c8ba5'
+        let strokeDasharray
+        if (onTrafficPath) {
+          stroke = '#35d39a'
+        } else if (edgeStatus === 'FAILED' || edgeStatus === 'DISCONNECTED') {
+          stroke = '#ff6b7a'
+          strokeDasharray = '6 4'
+        } else if (edgeStatus === 'CONNECTED') {
+          stroke = '#8b7cff'
+        }
+
+        return {
+          ...edge,
+          animated: onTrafficPath || edgeStatus === 'CONNECTED',
+          style: {
+            ...(edge.style || {}),
+            stroke,
+            strokeWidth: onTrafficPath ? 3 : 2,
+            strokeDasharray,
+          },
+        }
+      }),
+    [edges, simEdgeStatusMap, trafficEdgeSet],
+  )
   const selectedEdgeCount = selectedEdges.length
   const hasSelection = selectedCount > 0 || selectedEdgeCount > 0
 
@@ -1155,6 +1234,14 @@ function DesignerCanvas() {
             onChange={handleImportFileSelected}
             aria-label="Import architecture JSON file"
           />
+
+          <button
+            type="button"
+            className={`canvas-action ${isSimulationOpen ? 'primary' : 'secondary'}`}
+            onClick={() => setIsSimulationOpen((prev) => !prev)}
+          >
+            Simulate
+          </button>
 
           <button
             type="button"
@@ -1547,8 +1634,8 @@ function DesignerCanvas() {
               onDragOver={onDragOver}
             >
               <ReactFlow
-                nodes={nodes}
-                edges={edges}
+                nodes={simulatedNodes}
+                edges={simulatedEdges}
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
                 onNodeDragStop={(_event, movedNode) =>
@@ -1641,7 +1728,7 @@ function DesignerCanvas() {
               Canvas ready · {edges.length} connection{edges.length === 1 ? '' : 's'}
             </span>
             <span>Connect · Configure · Validate · Export · Import</span>
-            <span>Phase 9.10 · Sharing · Collaboration · Deployment Engine</span>
+            <span>Phase 10 · Infrastructure Simulation Engine</span>
           </div>
         </main>
       </div>
@@ -1827,6 +1914,17 @@ function DesignerCanvas() {
         onConfirm={handleConfirmImport}
         onCancel={handleCancelImport}
         importing={isImporting}
+      />
+
+      <SimulationPanel
+        isOpen={isSimulationOpen}
+        designId={activeDesignId}
+        designName={designName}
+        nodes={nodes}
+        edges={edges}
+        simulationSession={simulationSession}
+        onSimulationChange={setSimulationSession}
+        onClose={() => setIsSimulationOpen(false)}
       />
 
       <ShareManagementModal

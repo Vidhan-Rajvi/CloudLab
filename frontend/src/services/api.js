@@ -122,3 +122,23 @@ export const fetchDeployments = (designId = null) =>
 
 export const fetchDeploymentById = (jobId) =>
   apiRequest(`/deployments/${jobId}`)
+
+
+// Phase 10 — Infrastructure Simulation Engine API
+export const startSimulationSession = (payload) =>
+  apiRequest('/simulations/start', {
+    method: 'POST',
+    body: payload,
+  })
+
+export const controlSimulationSession = (simulationId, payload) =>
+  apiRequest(`/simulations/${encodeURIComponent(simulationId)}/actions`, {
+    method: 'POST',
+    body: payload,
+  })
+
+export const compareWhatIfScenario = (payload) =>
+  apiRequest('/simulations/what-if/compare', {
+    method: 'POST',
+    body: payload,
+  })
