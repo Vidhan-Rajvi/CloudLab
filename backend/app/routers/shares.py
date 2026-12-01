@@ -70,7 +70,7 @@ def _get_authorized_design(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Infrastructure design {design_id} not found.",
         )
-    _check_design_access(design, current_user)
+    _check_design_access(design, current_user, require_write=True)
     return design
 
 

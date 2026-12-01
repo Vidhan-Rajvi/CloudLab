@@ -65,15 +65,15 @@ class TokenData(BaseModel):
 class DesignCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120, description="Design name")
     description: Optional[str] = Field(default="", max_length=1000)
-    nodes: List[dict[str, Any]] = Field(default_factory=list)
-    edges: List[dict[str, Any]] = Field(default_factory=list)
+    nodes: List[dict[str, Any]] = Field(default_factory=list, max_length=250)
+    edges: List[dict[str, Any]] = Field(default_factory=list, max_length=500)
 
 
 class DesignUpdate(BaseModel):
     name: Optional[str] = Field(default=None, min_length=1, max_length=120)
     description: Optional[str] = Field(default=None, max_length=1000)
-    nodes: Optional[List[dict[str, Any]]] = None
-    edges: Optional[List[dict[str, Any]]] = None
+    nodes: Optional[List[dict[str, Any]]] = Field(default=None, max_length=250)
+    edges: Optional[List[dict[str, Any]]] = Field(default=None, max_length=500)
 
 
 class DesignSummary(BaseModel):
