@@ -1,9 +1,9 @@
+import signal
 import time
 import sys
 import os
 import redis
 
-# Add root directory to path for backend module resolution
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
 
 from config.redis import redis_client
@@ -23,8 +23,14 @@ logger = get_logger("cloudlab.worker")
 
 MAX_RETRIES = 3
 METRICS_PORT = 9100
+DEAD_LETTER_QUEUE_KEY = "cloudlab:jobs:dead_letter"
+_SHUTDOWN_REQUESTED = False
 
 
+def _handle_shutdown(signum, _frame):
+    global _SHUTDOWN_REQUESTED
+    _SHUTDOWN_REQUESTED = True
+    logger.info("Graceful shutdown signal received by worker", extra={"signal": signum})
 
 
 def process_deployment_task(payload: dict):
@@ -105,7 +111,6 @@ def process_task(payload: dict):
     if task_type == "fail":
         raise ValueError("Simulated task failure for retry mechanism testing.")
 
-    # Simulate actual background work execution time
     time.sleep(2)
     return {
         "status": "success",
@@ -115,6 +120,9 @@ def process_task(payload: dict):
 
 
 def start_worker():
+    signal.signal(signal.SIGTERM, _handle_shutdown)
+    signal.signal(signal.SIGINT, _handle_shutdown)
+
     start_worker_metrics_server(METRICS_PORT)
     update_queue_size(redis_client, JOB_QUEUE_KEY)
     logger.info(
@@ -122,12 +130,11 @@ def start_worker():
         extra={"queue": JOB_QUEUE_KEY, "metrics_port": METRICS_PORT},
     )
 
-    while True:
+    while not _SHUTDOWN_REQUESTED:
         try:
             update_worker_heartbeat()
             update_queue_size(redis_client, JOB_QUEUE_KEY)
 
-            # BLPOP blocks until a job_id is available in the queue (timeout=5s)
             result = redis_client.blpop(JOB_QUEUE_KEY, timeout=5)
             update_worker_heartbeat()
             update_queue_size(redis_client, JOB_QUEUE_KEY)
@@ -198,18 +205,20 @@ def start_worker():
                         }
                     )
                     update_job(job_id, status="failed", error=error_msg)
+                    redis_client.rpush(DEAD_LETTER_QUEUE_KEY, job_id)
 
             finally:
                 update_queue_size(redis_client, JOB_QUEUE_KEY)
                 update_worker_heartbeat()
 
         except redis.exceptions.TimeoutError:
-            # Normal idle socket timeout when waiting on an empty queue
             update_worker_heartbeat()
             continue
         except Exception as err:
             logger.error("Worker loop encountered an unexpected error", extra={"error": str(err)})
             time.sleep(1)
+
+    logger.info("Background worker exited cleanly")
 
 
 if __name__ == "__main__":

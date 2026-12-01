@@ -7,7 +7,7 @@ from config.session import get_db
 from app.schemas import UserCreate, UserResponse
 from app.services.user_service import create_user_record, get_all_users, get_user_by_id
 from app.security.deps import get_current_user
-from app.security.rate_limiter import check_rate_limit
+from app.security.rate_limiter import check_rate_limit, check_auth_rate_limit
 from app.utils.lock import acquire_lock, release_lock
 
 router = APIRouter(
@@ -16,7 +16,12 @@ router = APIRouter(
 )
 
 
-@router.post("", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "",
+    response_model=UserResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(check_auth_rate_limit)],
+)
 def register_user(user: UserCreate, db: Session = Depends(get_db)):
     return create_user_record(db=db, user=user)
 
@@ -30,6 +35,10 @@ def read_users(
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user)
 ):
+    uid = current_user.get("user_id")
+    if uid is not None:
+        me = get_user_by_id(db=db, user_id=uid)
+        return [me] if me else []
     return get_all_users(db=db)
 
 
@@ -60,6 +69,12 @@ def read_user(
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user)
 ):
+    if current_user.get("user_id") != user_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You do not have permission to access another user's profile."
+        )
+
     db_user = get_user_by_id(db=db, user_id=user_id)
     if db_user is None:
         raise HTTPException(
