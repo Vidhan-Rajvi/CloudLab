@@ -1,0 +1,36 @@
+name: CloudLab Security Scan
+
+on:
+  push:
+    branches:
+      - main
+      - Phase-12-CICD-DevOps-Automation
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  filesystem-scan:
+    name: Repository vulnerability and secret scan
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan repository with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          skip-files: .env
+          ignore-unfixed: true
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: 0
