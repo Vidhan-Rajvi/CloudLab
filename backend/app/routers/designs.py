@@ -46,11 +46,16 @@ def _check_design_access(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="You do not have permission to access this infrastructure design.",
             )
-    elif require_write and user_id is None:
+    elif require_write:
+        if user_id is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Authentication is required to modify or manage shared templates.",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Authentication is required to modify or manage shared templates.",
-            headers={"WWW-Authenticate": "Bearer"},
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Public or unowned templates are read-only and cannot be modified or re-shared.",
         )
 
 

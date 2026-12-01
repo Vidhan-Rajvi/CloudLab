@@ -85,3 +85,35 @@ def test_design_create_enforces_node_limit():
     oversized_nodes = [{"id": f"n-{i}"} for i in range(251)]
     with pytest.raises(ValidationError):
         DesignCreate(name="Oversized Canvas", nodes=oversized_nodes, edges=[])
+
+
+def test_production_jwt_secret_enforcement():
+    import os
+    from app.security.jwt import resolve_jwt_secret, DEFAULT_DEV_SECRET
+
+    with patch.dict(os.environ, {"CLOUDLAB_ENV": "production", "JWT_SECRET_KEY": ""}, clear=False):
+        with pytest.raises(RuntimeError):
+            resolve_jwt_secret()
+
+    with patch.dict(os.environ, {"CLOUDLAB_ENV": "production", "JWT_SECRET_KEY": DEFAULT_DEV_SECRET}, clear=False):
+        with pytest.raises(RuntimeError):
+            resolve_jwt_secret()
+
+    strong_secret = "x" * 48
+    with patch.dict(os.environ, {"CLOUDLAB_ENV": "production", "JWT_SECRET_KEY": strong_secret}, clear=False):
+        assert resolve_jwt_secret() == strong_secret
+
+
+def test_authenticated_users_cannot_modify_unowned_guest_designs():
+    public_design = SimpleNamespace(owner_id=None)
+
+    # Anonymous and authenticated users may view guest/public designs
+    assert _check_design_access(public_design, None, require_write=False) is None
+    assert _check_design_access(public_design, {"user_id": 10}, require_write=False) is None
+    assert _check_design_access(public_design, {"user_id": 99}, require_write=False) is None
+
+    # Authenticated users cannot modify or manage unowned guest designs (403 Forbidden)
+    for user in ({"user_id": 10}, {"user_id": 99}):
+        with pytest.raises(HTTPException) as exc:
+            _check_design_access(public_design, user, require_write=True)
+        assert exc.value.status_code == 403

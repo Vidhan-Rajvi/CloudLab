@@ -6,9 +6,25 @@ from jose import JWTError, jwt
 from app.security.token_store import is_token_revoked
 
 DEFAULT_DEV_SECRET = "SUPER_SECRET_CLOUDLAB_KEY_CHANGE_IN_PRODUCTION"
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", DEFAULT_DEV_SECRET).strip() or DEFAULT_DEV_SECRET
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
+
+
+def resolve_jwt_secret() -> str:
+    env = (os.getenv("CLOUDLAB_ENV") or os.getenv("ENVIRONMENT") or "development").strip().lower()
+    configured = os.getenv("JWT_SECRET_KEY", "").strip()
+
+    if env in {"prod", "production"}:
+        if not configured or configured == DEFAULT_DEV_SECRET or len(configured) < 32:
+            raise RuntimeError(
+                "JWT_SECRET_KEY must be set to a strong secret (>= 32 characters) in production."
+            )
+        return configured
+
+    return configured or DEFAULT_DEV_SECRET
+
+
+SECRET_KEY = resolve_jwt_secret()
 
 
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
