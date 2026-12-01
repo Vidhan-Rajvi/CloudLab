@@ -34,14 +34,24 @@ def get_optional_user(
     return payload
 
 
-def _check_design_access(design: InfrastructureDesign, current_user: Optional[dict]) -> None:
+def _check_design_access(
+    design: InfrastructureDesign,
+    current_user: Optional[dict],
+    require_write: bool = False,
+) -> None:
+    user_id = current_user.get("user_id") if current_user else None
     if design.owner_id is not None:
-        user_id = current_user.get("user_id") if current_user else None
         if user_id != design.owner_id:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="You do not have permission to access this infrastructure design.",
             )
+    elif require_write and user_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication is required to modify or manage shared templates.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
 
 
 @router.post("", response_model=DesignResponse, status_code=status.HTTP_201_CREATED)
@@ -137,7 +147,7 @@ def update_design(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Infrastructure design {design_id} not found.",
         )
-    _check_design_access(design, current_user)
+    _check_design_access(design, current_user, require_write=True)
 
     if payload.name is not None:
         clean_name = payload.name.strip()
@@ -179,7 +189,7 @@ def delete_design(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Infrastructure design {design_id} not found.",
         )
-    _check_design_access(design, current_user)
+    _check_design_access(design, current_user, require_write=True)
 
     db.delete(design)
     db.commit()

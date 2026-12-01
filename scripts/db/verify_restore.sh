@@ -7,7 +7,12 @@ if [ -z "$BACKUP_FILE" ] || [ ! -f "$BACKUP_FILE" ]; then
   exit 1
 fi
 
-TEMP_DB="cloudlab_restore_verify"
+TEMP_DB="cloudlab_restore_verify_$(date +%Y%m%d%H%M%S)_$$"
+
+if [ "$TEMP_DB" = "cloudlab_db" ] || [ "$TEMP_DB" = "postgres" ]; then
+  echo "Refusing to use protected database name: $TEMP_DB" >&2
+  exit 1
+fi
 
 cleanup() {
   docker compose exec -T postgres sh -lc "psql -U \"\$POSTGRES_USER\" -d postgres -c \"DROP DATABASE IF EXISTS ${TEMP_DB};\"" >/dev/null 2>&1 || true
@@ -15,7 +20,6 @@ cleanup() {
 trap cleanup EXIT
 
 docker compose exec -T postgres sh -lc "
-  psql -U \"\$POSTGRES_USER\" -d postgres -c \"DROP DATABASE IF EXISTS ${TEMP_DB};\"
   psql -U \"\$POSTGRES_USER\" -d postgres -c \"CREATE DATABASE ${TEMP_DB};\"
 "
 
@@ -30,4 +34,4 @@ docker compose exec -T postgres sh -lc "
       (SELECT COUNT(*) FROM deployment_jobs) AS restored_deployment_jobs;
   \"
 "
-echo "Temporary database restore verification passed; cleaning up ${TEMP_DB}."
+echo "Temporary database restore verification passed; cleaned up ${TEMP_DB}."
