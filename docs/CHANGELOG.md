@@ -8,6 +8,8 @@
 - Added `docs/PROJECT-OVERVIEW.md`, `docs/TECHNICAL-ARCHITECTURE.md`, `docs/USER-MANUAL.md`, `docs/DEVELOPER-GUIDE.md`, and `docs/PROJECT-REPORT.md`.
 - Generated `docs/API-REFERENCE.md` directly from the running FastAPI OpenAPI schema via `scripts/docs/generate_api_reference.py`.
 
+- Created `docs/ARCHITECTURE-DIAGRAMS.md` and eight verified Mermaid diagrams in `docs/diagrams/` (Phase 15.4).
+
 ### Validation
 
 - Phase 15.1 release readiness audit completed.

@@ -114,3 +114,7 @@ erDiagram
 - [Observability Documentation](observability/README.md)
 - [Security and Reliability](security/SECURITY-AND-RELIABILITY.md)
 - [CI/CD Documentation](devops/CI-CD.md)
+
+## 8. Architecture diagrams
+
+Detailed Mermaid architecture diagrams are maintained in [Architecture Diagrams](ARCHITECTURE-DIAGRAMS.md), covering system context, high-level infrastructure, data flow (Level 0 & Level 1), database ERD, Infrastructure Designer workflow, security architecture, observability stack, and deployment job lifecycle.
