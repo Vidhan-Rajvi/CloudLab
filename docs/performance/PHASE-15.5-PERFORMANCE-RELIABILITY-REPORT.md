@@ -97,7 +97,7 @@ Captured in `docs/performance/phase-15.5-backend-recovery-report.txt`:
 
 ## 13. Final Assessment
 
-- **Backend performance:** Passed (100% HTTP 200 across 360 requests, 183–304 req/s)
+- **Backend performance:** Passed (100% HTTP 200 across 320 requests, 183–304 req/s)
 - **Frontend build performance:** Passed (`884ms` production build, `676K` total output, `30/30` tests passed)
 - **PostgreSQL:** Passed (`8151 kB`, `6/100` connections, healthy)
 - **Redis:** Passed (`1.08M` memory, `PONG`, `9` keys)
