@@ -1,0 +1,21 @@
+{
+  "url": "http://127.0.0.1:8000/health/live",
+  "requests": 60,
+  "concurrency": 1,
+  "successful_http_2xx": 60,
+  "http_status_counts": {
+    "200": 60
+  },
+  "errors": 0,
+  "duration_seconds": 0.197,
+  "throughput_requests_per_second": 304.11,
+  "latency_ms": {
+    "min": 1.96,
+    "mean": 3.21,
+    "p50": 2.43,
+    "p95": 3.64,
+    "p99": 4.28,
+    "max": 41.03
+  },
+  "sample_errors": []
+}

@@ -1,0 +1,21 @@
+{
+  "url": "http://127.0.0.1:8000/health/ready",
+  "requests": 60,
+  "concurrency": 1,
+  "successful_http_2xx": 60,
+  "http_status_counts": {
+    "200": 60
+  },
+  "errors": 0,
+  "duration_seconds": 0.296,
+  "throughput_requests_per_second": 202.82,
+  "latency_ms": {
+    "min": 3.04,
+    "mean": 4.86,
+    "p50": 4.17,
+    "p95": 5.7,
+    "p99": 6.04,
+    "max": 37.92
+  },
+  "sample_errors": []
+}

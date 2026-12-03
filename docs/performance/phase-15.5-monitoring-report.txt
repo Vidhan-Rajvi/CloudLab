@@ -1,0 +1,17 @@
+CloudLab Monitoring Validation
+Thu Dec  3 05:16:59 PM UTC 2026
+--- PROMETHEUS READY ---
+Prometheus Server is Ready.
+
+--- GRAFANA HEALTH ---
+{
+  "database": "ok",
+  "version": "12.2.1",
+  "commit": "563109b696e9c1cbaf345f2ab7a11f7f78422982"
+}
+--- PROMETHEUS TARGETS ---
+cloudlab-backend | health: up | scrapeUrl: http://backend:8000/metrics
+cloudlab-cadvisor | health: up | scrapeUrl: http://cadvisor:8080/metrics
+cloudlab-worker | health: up | scrapeUrl: http://worker:9100/metrics
+prometheus | health: up | scrapeUrl: http://prometheus:9090/metrics
+Total targets: 4

@@ -1,0 +1,60 @@
+CloudLab Worker Reliability Report
+Thu Dec  3 05:16:50 PM UTC 2026
+NAME              IMAGE             COMMAND                  SERVICE   CREATED        STATUS         PORTS
+cloudlab-worker   cloudlab-worker   "python -m app.jobs.…"   worker    46 hours ago   Up 3 minutes
+Status=running RestartCount=0
+--- DEPLOYMENT JOB STATUS DISTRIBUTION ---
+  status   | total
+-----------+-------
+ succeeded |     2
+(1 row)
+
+--- WORKER METRICS (INTERNAL CHECK) ---
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 267.0
+python_gc_objects_collected_total{generation="1"} 19.0
+python_gc_objects_collected_total{generation="2"} 0.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 71.0
+python_gc_collections_total{generation="1"} 6.0
+python_gc_collections_total{generation="2"} 0.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="12",patchlevel="16",version="3.12.16"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.9625984e+08
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 3.5958784e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+--- WORKER LOGS (TAIL 50) ---
+cloudlab-worker  | {"timestamp": "2026-12-01T19:29:57Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker started and listening for jobs", "queue": "cloudlab:jobs", "metrics_port": 9100}
+cloudlab-worker  | {"timestamp": "2026-12-01T20:41:21Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Graceful shutdown signal received by worker", "signal": 15}
+cloudlab-worker  | {"timestamp": "2026-12-01T20:41:25Z", "level": "ERROR", "logger": "cloudlab.worker", "message": "Worker loop encountered an unexpected error", "error": "Error -3 connecting to cloudlab-redis:6379. Temporary failure in name resolution."}
+cloudlab-worker  | {"timestamp": "2026-12-01T20:41:26Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker exited cleanly"}
+cloudlab-worker  | {"timestamp": "2026-12-02T06:38:50Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker started and listening for jobs", "queue": "cloudlab:jobs", "metrics_port": 9100}
+cloudlab-worker  | {"timestamp": "2026-12-02T08:54:49Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Processing background job", "job_id": "8d327fa3-2e68-444b-aa42-a86684427b29", "attempt": 1, "task": "deploy_architecture"}
+cloudlab-worker  | {"timestamp": "2026-12-02T08:54:53Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background job completed successfully", "job_id": "8d327fa3-2e68-444b-aa42-a86684427b29", "attempt": 1, "duration_seconds": 3.5627}
+cloudlab-worker  | {"timestamp": "2026-12-02T09:38:13Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Graceful shutdown signal received by worker", "signal": 15}
+cloudlab-worker  | {"timestamp": "2026-12-02T09:38:14Z", "level": "ERROR", "logger": "cloudlab.worker", "message": "Worker loop encountered an unexpected error", "error": "Error -3 connecting to cloudlab-redis:6379. Temporary failure in name resolution."}
+cloudlab-worker  | {"timestamp": "2026-12-02T09:38:15Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker exited cleanly"}
+cloudlab-worker  | {"timestamp": "2026-12-02T09:40:42Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker started and listening for jobs", "queue": "cloudlab:jobs", "metrics_port": 9100}
+cloudlab-worker  | {"timestamp": "2026-12-02T09:51:23Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Graceful shutdown signal received by worker", "signal": 15}
+cloudlab-worker  | {"timestamp": "2026-12-02T09:51:28Z", "level": "ERROR", "logger": "cloudlab.worker", "message": "Worker loop encountered an unexpected error", "error": "Error -3 connecting to cloudlab-redis:6379. Temporary failure in name resolution."}
+cloudlab-worker  | {"timestamp": "2026-12-02T09:51:29Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker exited cleanly"}
+cloudlab-worker  | {"timestamp": "2026-12-02T16:49:31Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker started and listening for jobs", "queue": "cloudlab:jobs", "metrics_port": 9100}
+cloudlab-worker  | {"timestamp": "2026-12-02T18:47:58Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Graceful shutdown signal received by worker", "signal": 15}
+cloudlab-worker  | {"timestamp": "2026-12-02T18:48:00Z", "level": "ERROR", "logger": "cloudlab.worker", "message": "Worker loop encountered an unexpected error", "error": "Error -3 connecting to cloudlab-redis:6379. Temporary failure in name resolution."}
+cloudlab-worker  | {"timestamp": "2026-12-02T18:48:01Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker exited cleanly"}
+cloudlab-worker  | {"timestamp": "2026-12-02T19:04:17Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker started and listening for jobs", "queue": "cloudlab:jobs", "metrics_port": 9100}
+cloudlab-worker  | {"timestamp": "2026-12-02T20:43:37Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Graceful shutdown signal received by worker", "signal": 15}
+cloudlab-worker  | {"timestamp": "2026-12-02T20:43:48Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker exited cleanly"}
+cloudlab-worker  | {"timestamp": "2026-12-03T17:13:05Z", "level": "INFO", "logger": "cloudlab.worker", "message": "Background worker started and listening for jobs", "queue": "cloudlab:jobs", "metrics_port": 9100}
