@@ -1,0 +1,55 @@
+CloudLab Backend Recovery Test
+Thu Dec  3 05:17:13 PM UTC 2026
+NAME                  IMAGE                             COMMAND                  SERVICE      CREATED        STATUS                            PORTS
+cloudlab-backend      cloudlab-backend                  "uvicorn app.main:ap…"   backend      46 hours ago   Up 4 seconds (health: starting)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+cloudlab-cadvisor     ghcr.io/google/cadvisor:v0.61.1   "/usr/bin/entrypoint…"   cadvisor     9 days ago     Up 4 minutes (healthy)            8080/tcp
+cloudlab-grafana      grafana/grafana:12.2.1            "/run.sh"                grafana      9 days ago     Up 4 minutes                      127.0.0.1:3000->3000/tcp
+cloudlab-postgres     postgres:16                       "docker-entrypoint.s…"   postgres     46 hours ago   Up 4 minutes (healthy)            0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+cloudlab-prometheus   prom/prometheus:v3.5.0            "/bin/prometheus --c…"   prometheus   9 days ago     Up 4 minutes                      127.0.0.1:9090->9090/tcp
+cloudlab-redis        redis:7-alpine                    "docker-entrypoint.s…"   redis        46 hours ago   Up 4 minutes (healthy)            0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+cloudlab-worker       cloudlab-worker                   "python -m app.jobs.…"   worker       46 hours ago   Up 4 minutes
+--- READINESS AFTER RESTART ---
+{"status":"ready","service":"cloudlab-api","checks":{"postgres":{"status":"connected","duration_ms":1.39},"redis":{"status":"connected","duration_ms":2.39}}}
+--- BACKEND INSPECT ---
+Status=running RestartCount=0
+--- BACKEND LOGS (TAIL 40) ---
+cloudlab-backend  | INFO:     172.18.0.1:49328 - "GET /health/ready HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:11Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "78e17777-3ab1-464b-af64-a01a085a5768", "method": "GET", "path": "/health/ready", "status_code": 200, "duration_ms": 14.62}
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:11Z", "level": "INFO", "logger": "cloudlab.api", "message": "Application readiness check completed", "request_id": "e42b2a9d-3ee5-4f51-98b0-7986b1ab2859", "component": "health", "readiness_status": "ready"}
+cloudlab-backend  | INFO:     172.18.0.1:49336 - "GET /health/ready HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:11Z", "level": "INFO", "logger": "cloudlab.api", "message": "Application readiness check completed", "request_id": "bd6a3ebc-9ea3-43fc-ae3a-732af0d4a9f2", "component": "health", "readiness_status": "ready"}
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:11Z", "level": "INFO", "logger": "cloudlab.api", "message": "Application readiness check completed", "request_id": "df6218dc-57cf-477c-9502-ca301569e738", "component": "health", "readiness_status": "ready"}
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:11Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "e42b2a9d-3ee5-4f51-98b0-7986b1ab2859", "method": "GET", "path": "/health/ready", "status_code": 200, "duration_ms": 12.83}
+cloudlab-backend  | INFO:     172.18.0.1:49364 - "GET /health/ready HTTP/1.1" 200 OK
+cloudlab-backend  | INFO:     172.18.0.1:49348 - "GET /health/ready HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:11Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "bd6a3ebc-9ea3-43fc-ae3a-732af0d4a9f2", "method": "GET", "path": "/health/ready", "status_code": 200, "duration_ms": 11.48}
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:11Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "df6218dc-57cf-477c-9502-ca301569e738", "method": "GET", "path": "/health/ready", "status_code": 200, "duration_ms": 14.05}
+cloudlab-backend  | INFO:     127.0.0.1:47696 - "GET /health/live HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:11Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "5fe6ce84-22be-4e90-9078-22da610d1632", "method": "GET", "path": "/health/live", "status_code": 200, "duration_ms": 2.5}
+cloudlab-backend  | INFO:     172.18.0.7:34016 - "GET /metrics HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:22Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "cb11c635-df41-4866-bd35-389d74dca7c5", "method": "GET", "path": "/metrics", "status_code": 200, "duration_ms": 5.39}
+cloudlab-backend  | INFO:     127.0.0.1:57012 - "GET /health/live HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:27Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "fc39c1da-0e8e-474b-994f-78594b6af8b1", "method": "GET", "path": "/health/live", "status_code": 200, "duration_ms": 1.61}
+cloudlab-backend  | INFO:     172.18.0.7:48082 - "GET /metrics HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:37Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "f2c29c6c-7919-497d-9fe8-fe6902b619ae", "method": "GET", "path": "/metrics", "status_code": 200, "duration_ms": 4.47}
+cloudlab-backend  | INFO:     127.0.0.1:42442 - "GET /health/live HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:42Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "25a0aa4b-f837-4f4b-83e4-f5a4e87eaac4", "method": "GET", "path": "/health/live", "status_code": 200, "duration_ms": 2.64}
+cloudlab-backend  | INFO:     172.18.0.7:57892 - "GET /metrics HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:52Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "8dc7229c-c028-4a3d-ab76-5f1512080e71", "method": "GET", "path": "/metrics", "status_code": 200, "duration_ms": 3.98}
+cloudlab-backend  | INFO:     127.0.0.1:60910 - "GET /health/live HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:16:57Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "bc7a3718-2e26-495e-aaf6-d04e65f4df65", "method": "GET", "path": "/health/live", "status_code": 200, "duration_ms": 2.46}
+cloudlab-backend  | INFO:     172.18.0.7:33096 - "GET /metrics HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:17:07Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "3cfe6e11-b58a-4bcc-b84b-29dae529d04e", "method": "GET", "path": "/metrics", "status_code": 200, "duration_ms": 4.39}
+cloudlab-backend  | INFO:     Shutting down
+cloudlab-backend  | INFO:     Waiting for application shutdown.
+cloudlab-backend  | {"timestamp": "2026-12-03T17:17:08Z", "level": "INFO", "logger": "cloudlab.api", "message": "CloudLab API shutting down", "event": "shutdown"}
+cloudlab-backend  | INFO:     Application shutdown complete.
+cloudlab-backend  | INFO:     Finished server process [1]
+cloudlab-backend  | INFO:     Started server process [1]
+cloudlab-backend  | INFO:     Waiting for application startup.
+cloudlab-backend  | {"timestamp": "2026-12-03T17:17:10Z", "level": "INFO", "logger": "cloudlab.api", "message": "CloudLab API started", "event": "startup"}
+cloudlab-backend  | INFO:     Application startup complete.
+cloudlab-backend  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+cloudlab-backend  | {"timestamp": "2026-12-03T17:17:13Z", "level": "INFO", "logger": "cloudlab.api", "message": "Application readiness check completed", "request_id": "095a9d92-fccc-4a76-81f4-605b56a07dbb", "component": "health", "readiness_status": "ready"}
+cloudlab-backend  | INFO:     172.18.0.1:55384 - "GET /health/ready HTTP/1.1" 200 OK
+cloudlab-backend  | {"timestamp": "2026-12-03T17:17:13Z", "level": "INFO", "logger": "cloudlab.api", "message": "HTTP request completed", "request_id": "095a9d92-fccc-4a76-81f4-605b56a07dbb", "method": "GET", "path": "/health/ready", "status_code": 200, "duration_ms": 24.3}

@@ -1,0 +1,41 @@
+CloudLab Phase 15.5 - Initial Resource Baseline
+Thu Dec  3 05:13:12 PM UTC 2026
+--- UPTIME ---
+ 17:13:12 up 7 min,  2 users,  load average: 0.36, 0.08, 0.03
+--- CPU ---
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              Intel(R) Core(TM) Ultra 7 155H
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+NUMA node0 CPU(s):                       0-3
+--- MEMORY ---
+               total        used        free      shared  buff/cache   available
+Mem:           5.7Gi       985Mi       3.9Gi        15Mi       1.2Gi       4.8Gi
+Swap:          4.0Gi          0B       4.0Gi
+--- DISK ---
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   39G   14G   23G  38% /
+--- DOCKER DISK ---
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          10        7         2.728GB   175.8MB (6%)
+Containers      7         7         3.572MB   0B (0%)
+Local Volumes   5         4         202.4MB   138B (0%)
+Build Cache     109       0         2.785GB   2.375GB
+--- CONTAINER STATS ---
+CONTAINER ID   NAME                  CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+a91e15c80de0   cloudlab-backend      0.28%     104MiB / 5.74GiB     1.77%     4.1kB / 3.05kB    105MB / 0B       2
+109bc88d7c63   cloudlab-worker       0.02%     33.01MiB / 5.74GiB   0.56%     2.68kB / 2.18kB   33.4MB / 0B      2
+6bbd4dfd28c7   cloudlab-postgres     0.15%     56.48MiB / 5.74GiB   0.96%     4.85kB / 3.02kB   81.3MB / 492kB   7
+b38b04fbdb2f   cloudlab-redis        0.93%     13.5MiB / 5.74GiB    0.23%     4.12kB / 1.75kB   21.5MB / 0B      6
+2ad706361b98   cloudlab-cadvisor     5.10%     140.6MiB / 5.74GiB   2.39%     1.91kB / 126B     102MB / 0B       14
+9606d4b8ad03   cloudlab-prometheus   15.28%    156.1MiB / 5.74GiB   2.66%     1.05kB / 126B     221MB / 36.8MB   10
+a4dde30c5ed9   cloudlab-grafana      0.47%     280.6MiB / 5.74GiB   4.77%     71.4kB / 12.2kB   517MB / 295kB    16
+--- RESTART COUNTS ---
+/cloudlab-backend restart_count=0 status=running
+/cloudlab-cadvisor restart_count=0 status=running
+/cloudlab-grafana restart_count=0 status=running
+/cloudlab-postgres restart_count=0 status=running
+/cloudlab-prometheus restart_count=0 status=running
+/cloudlab-redis restart_count=0 status=running
+/cloudlab-worker restart_count=0 status=running

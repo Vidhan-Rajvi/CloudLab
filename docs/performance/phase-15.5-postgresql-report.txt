@@ -1,0 +1,45 @@
+CloudLab PostgreSQL Performance Report
+Thu Dec  3 05:16:31 PM UTC 2026
+/var/run/postgresql:5432 - accepting connections
+--- DB SIZE ---
+ database_name | database_size
+---------------+---------------
+ cloudlab_db   | 8151 kB
+(1 row)
+
+--- TABLE SIZES ---
+ schemaname |       table_name       | total_size
+------------+------------------------+------------
+ public     | deployment_jobs        | 200 kB
+ public     | infrastructure_designs | 112 kB
+ public     | architecture_shares    | 88 kB
+ public     | users                  | 56 kB
+(4 rows)
+
+--- CONNECTIONS ---
+ state  | connection_count
+--------+------------------
+ active |                1
+ idle   |                5
+(2 rows)
+
+--- CONFIG ---
+ max_connections
+-----------------
+ 100
+(1 row)
+
+ shared_buffers
+----------------
+ 128MB
+(1 row)
+
+ work_mem
+----------
+ 4MB
+(1 row)
+
+ effective_cache_size
+----------------------
+ 4GB
+(1 row)

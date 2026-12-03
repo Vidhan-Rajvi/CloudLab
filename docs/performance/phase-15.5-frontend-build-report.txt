@@ -1,0 +1,14 @@
+CloudLab Frontend Production Build
+Thu Dec  3 05:16:21 PM UTC 2026
+node: v26.13.1 | npm: 11.20.0
+--- BUILD OUTPUT ---
+frontend/dist/assets/index-BsES5zj6.js 576 KB
+frontend/dist/assets/index-CzaCz_wn.css 68 KB
+frontend/dist/favicon.svg 12 KB
+frontend/dist/icons.svg 8 KB
+frontend/dist/index.html 4 KB
+--- TOTAL BUILD SIZE ---
+676K	frontend/dist
+--- JS & CSS ASSETS ---
+576K	frontend/dist/assets/index-BsES5zj6.js
+68K	frontend/dist/assets/index-CzaCz_wn.css
