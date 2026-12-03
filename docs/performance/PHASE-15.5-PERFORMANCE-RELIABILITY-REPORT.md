@@ -36,7 +36,7 @@ Measured locally via `scripts/performance/http_benchmark.py` against `http://127
 | `/health/ready` | 100 | 5 | 100/100 | 0 | 0.475 | 210.72 | 11.38 | 23.39 | 18.05 | 36.79 | 132.36 | 149.43 |
 | `/health/ready` | 100 | 10 | 100/100 | 0 | 0.546 | 183.02 | 5.99 | 51.66 | 32.48 | 227.17 | 270.78 | 276.58 |
 
-- **Observations:** 100% of all 360 benchmark requests returned HTTP 200 with zero errors. Single-worker Uvicorn handles readiness checks (live PostgreSQL + Redis probes) at ~183–211 req/s with sub-33 ms median latency up to concurrency 10.
+- **Observations:** 100% of all 320 benchmark requests returned HTTP 200 with zero errors. Single-worker Uvicorn handles readiness checks (live PostgreSQL + Redis probes) at ~183–211 req/s with sub-33 ms median latency up to concurrency 10.
 
 ## 5. Frontend Performance
 
