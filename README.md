@@ -110,6 +110,12 @@ See [Security and Reliability](docs/security/SECURITY-AND-RELIABILITY.md). Never
 | [Observability](docs/observability/README.md) | Monitoring and logging documentation |
 | [Security and Reliability](docs/security/SECURITY-AND-RELIABILITY.md) | Security controls and recovery |
 | [CI/CD](docs/devops/CI-CD.md) | Automation and image publishing workflow |
+| [System Requirements](docs/deployment/phase-15.7/01-SYSTEM-REQUIREMENTS.md) | Verified Ubuntu, Docker, Node.js, port, and volume prerequisites |
+| [Installation Guide](docs/deployment/phase-15.7/02-INSTALLATION-GUIDE.md) | Step-by-step repository, Compose, backend, and frontend setup |
+| [Environment Configuration](docs/deployment/phase-15.7/03-ENVIRONMENT-CONFIGURATION.md) | Environment variables, `.env` placeholder template, and security notes |
+| [Deployment & Operations](docs/deployment/phase-15.7/04-DEPLOYMENT-AND-OPERATIONS.md) | Routine startup, shutdown, logs, health checks, and SSH tunnels |
+| [Backup & Restore](docs/deployment/phase-15.7/05-BACKUP-AND-RESTORE.md) | PostgreSQL backup creation and temporary database restore verification |
+| [Troubleshooting](docs/deployment/phase-15.7/06-TROUBLESHOOTING.md) | Diagnostics and safe recovery procedures for common issues |
 
 ## Limitations and future scope
 
