@@ -116,6 +116,11 @@ See [Security and Reliability](docs/security/SECURITY-AND-RELIABILITY.md). Never
 | [Deployment & Operations](docs/deployment/phase-15.7/04-DEPLOYMENT-AND-OPERATIONS.md) | Routine startup, shutdown, logs, health checks, and SSH tunnels |
 | [Backup & Restore](docs/deployment/phase-15.7/05-BACKUP-AND-RESTORE.md) | PostgreSQL backup creation and temporary database restore verification |
 | [Troubleshooting](docs/deployment/phase-15.7/06-TROUBLESHOOTING.md) | Diagnostics and safe recovery procedures for common issues |
+| [UI/UX Review](docs/demonstration/phase-15.8/01-UX-REVIEW.md) | Final pre-demonstration UI and UX inspection report |
+| [Screenshot Inventory](docs/demonstration/phase-15.8/02-SCREENSHOT-INVENTORY.md) | Collection of 10 verified application screenshots |
+| [Demonstration Runbook](docs/demonstration/phase-15.8/03-DEMONSTRATION-RUNBOOK.md) | Repeatable 8–10 minute end-to-end demo script |
+| [Presentation Outline](docs/demonstration/phase-15.8/04-PRESENTATION-OUTLINE.md) | 12-slide project presentation structure |
+| [Demo Recording Record](docs/demonstration/phase-15.8/05-DEMO-RECORDING-RECORD.md) | Metadata and quality verification for the recorded demo video |
 
 ## Limitations and future scope
 
