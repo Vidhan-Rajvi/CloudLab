@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   ReactFlow,
   Background,
@@ -12,26 +12,32 @@ import {
   useEdgesState,
   useNodesState,
   useReactFlow,
-} from '@xyflow/react'
+} from "@xyflow/react"
 
-import '@xyflow/react/dist/style.css'
-import InfrastructureNode from '../components/InfrastructureNode'
-import ConfigurationPanel from '../components/ConfigurationPanel'
-import ValidationPanel from '../components/ValidationPanel'
-import ImportPreviewModal from '../components/ImportPreviewModal'
-import TemplateLibraryModal from '../components/TemplateLibraryModal'
-import DesignHistoryPanel from '../components/DesignHistoryPanel'
-import DraftRecoveryBanner from '../components/DraftRecoveryBanner'
-import ShareManagementModal from '../components/ShareManagementModal'
-import DeploymentManagerModal from '../components/DeploymentManagerModal'
-import SimulationPanel from '../components/SimulationPanel'
-import AnalysisPanel from '../components/AnalysisPanel'
+import "@xyflow/react/dist/style.css"
+import InfrastructureNode from "../components/InfrastructureNode"
+import ComponentLogo from "../components/ComponentLogo"
+import ConfigurationPanel from "../components/ConfigurationPanel"
+import ValidationPanel from "../components/ValidationPanel"
+import ImportPreviewModal from "../components/ImportPreviewModal"
+import TemplateLibraryModal from "../components/TemplateLibraryModal"
+import DesignHistoryPanel from "../components/DesignHistoryPanel"
+import DraftRecoveryBanner from "../components/DraftRecoveryBanner"
+import ShareManagementModal from "../components/ShareManagementModal"
+import DeploymentManagerModal from "../components/DeploymentManagerModal"
+import SimulationPanel from "../components/SimulationPanel"
+import AnalysisPanel from "../components/AnalysisPanel"
+import {
+  applyTheme,
+  getStoredTheme,
+  getWorkspacePrefs,
+} from "../utils/theme"
 import {
   clearLocalDraft,
   isDraftMeaningful,
   loadLocalDraft,
   saveLocalDraft,
-} from '../utils/draftStorage'
+} from "../utils/draftStorage"
 import {
   createHistoryEntry,
   createInitialHistoryState,
@@ -39,77 +45,77 @@ import {
   pushHistoryEntry,
   redoHistory,
   undoHistory,
-} from '../utils/designHistory'
+} from "../utils/designHistory"
 import {
   createArchitectureDocument,
   downloadArchitectureJSON,
   downloadArchitecturePNG,
   downloadArchitectureSVG,
-} from '../utils/architectureExport'
+} from "../utils/architectureExport"
 import {
   parseArchitectureJSON,
   validateArchitectureDocument,
-} from '../utils/architectureImport'
+} from "../utils/architectureImport"
 import {
   COMPONENT_CATALOG,
   COMPONENT_CATEGORIES,
-} from '../data/componentCatalog'
-import { validateConnection } from '../utils/connectionRules'
-import { getDefaultConfig } from '../utils/componentSchemas'
-import { validateInfrastructure } from '../utils/validationEngine'
+} from "../data/componentCatalog"
+import { validateConnection } from "../utils/connectionRules"
+import { getDefaultConfig } from "../utils/componentSchemas"
+import { validateInfrastructure } from "../utils/validationEngine"
 import {
   createDesign,
   deleteDesign,
   fetchDesignById,
   fetchDesigns,
   updateDesign,
-} from '../services/api'
-import './InfrastructureDesigner.css'
+} from "../services/api"
+import "./InfrastructureDesigner.css"
 
 const buildInitialNodes = () => [
   {
-    id: 'cloud-1',
-    type: 'infrastructure',
+    id: "cloud-1",
+    type: "infrastructure",
     position: { x: 80, y: 120 },
     data: {
-      label: 'AWS Cloud',
-      category: 'CLOUD',
-      description: 'Amazon Web Services environment',
-      icon: '☁',
-      color: 'orange',
-      componentId: 'aws-cloud',
+      label: "AWS Cloud",
+      category: "CLOUD",
+      description: "Amazon Web Services environment",
+      icon: "☁",
+      color: "orange",
+      componentId: "aws-cloud",
       configured: true,
-      config: getDefaultConfig('aws-cloud', 'CLOUD'),
+      config: getDefaultConfig("aws-cloud", "CLOUD"),
     },
   },
   {
-    id: 'compute-1',
-    type: 'infrastructure',
+    id: "compute-1",
+    type: "infrastructure",
     position: { x: 400, y: 120 },
     data: {
-      label: 'Virtual Machine',
-      category: 'COMPUTE',
-      description: 'Virtual compute instance',
-      icon: '▣',
-      color: 'blue',
-      componentId: 'virtual-machine',
+      label: "Virtual Machine",
+      category: "COMPUTE",
+      description: "Virtual compute instance",
+      icon: "▣",
+      color: "blue",
+      componentId: "virtual-machine",
       configured: true,
-      config: getDefaultConfig('virtual-machine', 'COMPUTE'),
+      config: getDefaultConfig("virtual-machine", "COMPUTE"),
     },
   },
   {
-    id: 'database-1',
-    type: 'infrastructure',
+    id: "database-1",
+    type: "infrastructure",
     position: { x: 720, y: 120 },
     data: {
-      label: 'PostgreSQL',
-      category: 'DATABASE',
-      description: 'Relational database',
-      icon: '▤',
-      color: 'blue',
-      componentId: 'postgresql',
+      label: "PostgreSQL",
+      category: "DATABASE",
+      description: "Relational database",
+      icon: "▤",
+      color: "blue",
+      componentId: "postgresql",
       configured: true,
-      config: getDefaultConfig('postgresql', 'DATABASE'),
+      config: getDefaultConfig("postgresql", "DATABASE"),
     },
   },
 ]
@@ -118,37 +124,15 @@ const nodeTypes = {
   infrastructure: InfrastructureNode,
 }
 
-const defaultEdgeOptions = {
-  type: 'smoothstep',
-  animated: true,
-  markerEnd: {
-    type: MarkerType.ArrowClosed,
-    color: '#8b7cff',
-  },
-  style: {
-    stroke: '#8b7cff',
-    strokeWidth: 2,
-  },
-  labelStyle: {
-    fill: '#dce2f0',
-    fontSize: 10,
-    fontWeight: 600,
-  },
-  labelBgStyle: {
-    fill: '#131c31',
-    fillOpacity: 0.92,
-  },
-  labelBgPadding: [6, 3],
-  labelBgBorderRadius: 5,
-}
-
 function serializeNodesForSave(nodes) {
   return nodes.map((node) => {
     const cleanData = { ...node.data }
     delete cleanData.validationStatus
+    delete cleanData.simState
+    delete cleanData.isTrafficActive
     return {
       id: node.id,
-      type: node.type || 'infrastructure',
+      type: node.type || "infrastructure",
       position: {
         x: Math.round(node.position.x * 100) / 100,
         y: Math.round(node.position.y * 100) / 100,
@@ -165,51 +149,55 @@ function serializeEdgesForSave(edges) {
     target: edge.target,
     sourceHandle: edge.sourceHandle || null,
     targetHandle: edge.targetHandle || null,
-    label: edge.label || '',
-    type: edge.type || 'smoothstep',
+    label: edge.label || "",
+    type: edge.type || "smoothstep",
     animated: edge.animated ?? true,
   }))
 }
 
 function DesignerCanvas() {
+  const [theme, setTheme] = useState(() => applyTheme(getStoredTheme()))
+  const [prefs] = useState(() => getWorkspacePrefs())
+  const [isLibraryOpen, setIsLibraryOpen] = useState(true)
+
   const [nodes, setNodes, onNodesChange] = useNodesState(buildInitialNodes)
   const [edges, setEdges, onEdgesChange] = useEdgesState([])
-  const [searchQuery, setSearchQuery] = useState('')
-  const [activeCategory, setActiveCategory] = useState('All')
+  const [searchQuery, setSearchQuery] = useState("")
+  const [activeCategory, setActiveCategory] = useState("All")
   const [feedback, setFeedback] = useState(null)
   const [configuringNodeId, setConfiguringNodeId] = useState(null)
 
-  // Phase 9.6 — Design persistence state
+  // Design persistence state
   const [activeDesignId, setActiveDesignId] = useState(null)
-  const [designName, setDesignName] = useState('Untitled Architecture')
-  const [designDescription, setDesignDescription] = useState('')
+  const [designName, setDesignName] = useState("Untitled Architecture")
+  const [designDescription, setDesignDescription] = useState("")
   const [savedDesigns, setSavedDesigns] = useState([])
   const [loadingDesigns, setLoadingDesigns] = useState(false)
   const [savingDesign, setSavingDesign] = useState(false)
   const [busyDesignId, setBusyDesignId] = useState(null)
   const [isDesignModalOpen, setIsDesignModalOpen] = useState(false)
-  const [modalTab, setModalTab] = useState('save')
-  const [modalError, setModalError] = useState('')
+  const [modalTab, setModalTab] = useState("save")
+  const [modalError, setModalError] = useState("")
 
-  // Phase 9.7 — Validation engine state
+  // Validation engine state
   const [validationResult, setValidationResult] = useState(null)
   const [isValidationOpen, setIsValidationOpen] = useState(false)
 
-  // Phase 9.8 — Architecture Export & Import state
+  // Architecture Export & Import state
   const [importPreviewResult, setImportPreviewResult] = useState(null)
-  const [importFileName, setImportFileName] = useState('')
+  const [importFileName, setImportFileName] = useState("")
   const [isImporting, setIsImporting] = useState(false)
   const [isExportMenuOpen, setIsExportMenuOpen] = useState(false)
-  const [exportingFormat, setExportingFormat] = useState('')
+  const [exportingFormat, setExportingFormat] = useState("")
   const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false)
 
-  // Module 9.9.2 — Undo/Redo & session history state
+  // Undo/Redo & session history state
   const [historyState, setHistoryState] = useState(() =>
     createInitialHistoryState(
       createHistoryEntry({
-        label: 'Initial architecture canvas',
-        name: 'Untitled Architecture',
-        description: '',
+        label: "Initial architecture canvas",
+        name: "Untitled Architecture",
+        description: "",
         nodes: buildInitialNodes(),
         edges: [],
       }),
@@ -217,8 +205,8 @@ function DesignerCanvas() {
   )
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
 
-  // Module 9.9.3 — IndexedDB auto-save & draft recovery state
-  const [autoSaveStatus, setAutoSaveStatus] = useState('idle')
+  // IndexedDB auto-save & automatic workspace preservation
+  const [autoSaveStatus, setAutoSaveStatus] = useState("idle")
   const [lastDraftSavedAt, setLastDraftSavedAt] = useState(null)
   const [recoverableDraft, setRecoverableDraft] = useState(null)
   const [isShareModalOpen, setIsShareModalOpen] = useState(false)
@@ -234,9 +222,60 @@ function DesignerCanvas() {
   const exportDropdownRef = useRef(null)
   const { fitView, screenToFlowPosition, setCenter } = useReactFlow()
 
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark"
+    setTheme(applyTheme(next))
+  }
+
+  const defaultEdgeOptions = useMemo(() => {
+    const isLight = theme === "light"
+    const strokeColor = isLight ? "#0d9488" : "#14b8a6"
+    return {
+      type: "smoothstep",
+      animated: true,
+      markerEnd: {
+        type: MarkerType.ArrowClosed,
+        color: strokeColor,
+      },
+      style: {
+        stroke: strokeColor,
+        strokeWidth: 2.2,
+      },
+      labelStyle: {
+        fill: isLight ? "#0c2233" : "#e0f2fe",
+        fontSize: 10,
+        fontWeight: 700,
+      },
+      labelBgStyle: {
+        fill: isLight ? "#ffffff" : "#0f233a",
+        fillOpacity: 0.95,
+      },
+      labelBgPadding: [6, 3],
+      labelBgBorderRadius: 5,
+    }
+  }, [theme])
+
   const showFeedback = useCallback((type, message) => {
     setFeedback({ type, message })
   }, [])
+
+  const persistWorkingSnapshotNow = useCallback(
+    (nextNodes, nextEdges, nextName, nextDescription, nextDesignId) => {
+      saveLocalDraft({
+        sourceDesignId: nextDesignId ?? activeDesignId,
+        name: nextName ?? designName,
+        description: nextDescription ?? designDescription,
+        nodes: nextNodes,
+        edges: nextEdges,
+      })
+        .then((record) => {
+          setAutoSaveStatus("saved")
+          setLastDraftSavedAt(record.savedAt)
+        })
+        .catch(() => {})
+    },
+    [activeDesignId, designDescription, designName],
+  )
 
   const recordHistory = useCallback(
     (label, nextNodes, nextEdges, nextName = designName, nextDescription = designDescription) => {
@@ -278,7 +317,7 @@ function DesignerCanvas() {
       if (!entry) return
       const restoredNodes = (entry.nodes || []).map((node) => ({
         ...node,
-        type: node.type || 'infrastructure',
+        type: node.type || "infrastructure",
         selected: false,
         data: { ...node.data, validationStatus: null },
       }))
@@ -292,8 +331,8 @@ function DesignerCanvas() {
       setNodes(restoredNodes)
       setEdges(restoredEdges)
       setDesignName(entry.name)
-      setDesignDescription(entry.description || '')
-      showFeedback('success', actionMessage)
+      setDesignDescription(entry.description || "")
+      showFeedback("success", actionMessage)
     },
     [setEdges, setNodes, showFeedback],
   )
@@ -338,28 +377,28 @@ function DesignerCanvas() {
       const target = event.target
       const isEditable =
         target instanceof HTMLElement &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
           target.isContentEditable)
       if (isEditable) return
 
       const mod = event.ctrlKey || event.metaKey
       if (!mod) return
 
-      if (event.key.toLowerCase() === 'z' && !event.shiftKey) {
+      if (event.key.toLowerCase() === "z" && !event.shiftKey) {
         event.preventDefault()
         handleUndo()
       } else if (
-        event.key.toLowerCase() === 'y' ||
-        (event.key.toLowerCase() === 'z' && event.shiftKey)
+        event.key.toLowerCase() === "y" ||
+        (event.key.toLowerCase() === "z" && event.shiftKey)
       ) {
         event.preventDefault()
         handleRedo()
       }
     }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
   }, [handleRedo, handleUndo])
 
   const applyValidationHighlights = useCallback(
@@ -371,7 +410,7 @@ function DesignerCanvas() {
           data: {
             ...node.data,
             validationStatus: result
-              ? statusMap[node.id] || 'valid'
+              ? statusMap[node.id] || "valid"
               : null,
           },
         })),
@@ -388,18 +427,20 @@ function DesignerCanvas() {
 
       if (openDrawer) {
         setConfiguringNodeId(null)
+        setIsSimulationOpen(false)
+        setIsAnalysisOpen(false)
         setIsValidationOpen(true)
       }
 
       if (result.isValid) {
         showFeedback(
-          'success',
+          "success",
           `Validation passed (${result.summary.passedChecks}/${result.summary.totalChecks} checks passed, ${result.summary.warnings} warnings).`,
         )
       } else {
         showFeedback(
-          'error',
-          `Validation found ${result.summary.errors} error${result.summary.errors === 1 ? '' : 's'} and ${result.summary.warnings} warning${result.summary.warnings === 1 ? '' : 's'}.`,
+          "error",
+          `Validation found ${result.summary.errors} error${result.summary.errors === 1 ? "" : "s"} and ${result.summary.warnings} warning${result.summary.warnings === 1 ? "" : "s"}.`,
         )
       }
 
@@ -412,7 +453,7 @@ function DesignerCanvas() {
     (nodeId) => {
       const targetNode = nodes.find((n) => n.id === nodeId)
       if (!targetNode) {
-        showFeedback('error', `Resource "${nodeId}" is no longer on the canvas.`)
+        showFeedback("error", `Resource "${nodeId}" is no longer on the canvas.`)
         return
       }
 
@@ -438,7 +479,7 @@ function DesignerCanvas() {
       const list = await fetchDesigns()
       setSavedDesigns(list)
     } catch (err) {
-      setModalError(err.message || 'Unable to load saved designs.')
+      setModalError(err.message || "Unable to load saved designs.")
     } finally {
       setLoadingDesigns(false)
     }
@@ -453,7 +494,7 @@ function DesignerCanvas() {
 
     return COMPONENT_CATALOG.filter((component) => {
       const matchesCategory =
-        activeCategory === 'All' ||
+        activeCategory === "All" ||
         component.category === activeCategory
 
       const matchesSearch =
@@ -469,7 +510,7 @@ function DesignerCanvas() {
   const addNode = useCallback(
     (component, position) => {
       const template =
-        typeof component === 'string'
+        typeof component === "string"
           ? COMPONENT_CATALOG.find((item) => item.id === component)
           : component
 
@@ -480,10 +521,10 @@ function DesignerCanvas() {
 
       const newNode = {
         id,
-        type: 'infrastructure',
+        type: "infrastructure",
         position: position || {
           x: 140 + (nodes.length % 4) * 65,
-          y: 280 + (nodes.length % 5) * 55,
+          y: 260 + (nodes.length % 5) * 55,
         },
         data: {
           label: template.label,
@@ -507,15 +548,15 @@ function DesignerCanvas() {
 
   const onDragStart = useCallback((event, component) => {
     event.dataTransfer.setData(
-      'application/cloudlab-component',
+      "application/cloudlab-component",
       component.id,
     )
-    event.dataTransfer.effectAllowed = 'move'
+    event.dataTransfer.effectAllowed = "move"
   }, [])
 
   const onDragOver = useCallback((event) => {
     event.preventDefault()
-    event.dataTransfer.dropEffect = 'move'
+    event.dataTransfer.dropEffect = "move"
   }, [])
 
   const onDrop = useCallback(
@@ -523,7 +564,7 @@ function DesignerCanvas() {
       event.preventDefault()
 
       const componentId = event.dataTransfer.getData(
-        'application/cloudlab-component',
+        "application/cloudlab-component",
       )
 
       const component = COMPONENT_CATALOG.find(
@@ -549,7 +590,7 @@ function DesignerCanvas() {
 
       const validation = validateConnection(sourceNode, targetNode)
       if (!validation.valid) {
-        showFeedback('error', validation.reason)
+        showFeedback("error", validation.reason)
         return
       }
 
@@ -559,7 +600,7 @@ function DesignerCanvas() {
           edge.target === connection.target,
       )
       if (duplicateExists) {
-        showFeedback('error', 'These two resources are already connected.')
+        showFeedback("error", "These two resources are already connected.")
         return
       }
 
@@ -577,7 +618,7 @@ function DesignerCanvas() {
         nextEdges,
       )
       showFeedback(
-        'success',
+        "success",
         `Connected ${sourceNode.data.label} → ${targetNode.data.label} (${validation.label}).`,
       )
     },
@@ -612,7 +653,7 @@ function DesignerCanvas() {
     ]
     setNodes(nextNodes)
     recordHistory(
-      `Duplicated ${copies.length} resource${copies.length > 1 ? 's' : ''}`,
+      `Duplicated ${copies.length} resource${copies.length > 1 ? "s" : ""}`,
       nextNodes,
       edges,
     )
@@ -638,7 +679,7 @@ function DesignerCanvas() {
       setNodes(nextNodes)
       setEdges(nextEdges)
       recordHistory(
-        `Deleted ${selectedNodeIds.size} resource${selectedNodeIds.size > 1 ? 's' : ''}`,
+        `Deleted ${selectedNodeIds.size} resource${selectedNodeIds.size > 1 ? "s" : ""}`,
         nextNodes,
         nextEdges,
       )
@@ -651,7 +692,7 @@ function DesignerCanvas() {
     const nextEdges = edges.filter((edge) => !edge.selected)
     if (nextEdges.length !== edges.length) {
       setEdges(nextEdges)
-      recordHistory('Deleted connection', nodes, nextEdges)
+      recordHistory("Deleted connection", nodes, nextEdges)
     }
     if (isValidationOpen) {
       runDesignValidation(nodes, nextEdges, false)
@@ -678,17 +719,16 @@ function DesignerCanvas() {
       if (isValidationOpen) {
         runDesignValidation(nextNodes, edges, false)
       } else {
-        showFeedback('success', `Updated configuration for ${updatedData.label}.`)
+        showFeedback("success", `Updated configuration for ${updatedData.label}.`)
       }
     },
     [edges, isValidationOpen, nodes, recordHistory, runDesignValidation, setNodes, showFeedback],
   )
 
-  // Phase 9.6 — Save, Load, Update, New & Delete handlers
   const openModal = useCallback(
     (tab) => {
       setModalTab(tab)
-      setModalError('')
+      setModalError("")
       setIsDesignModalOpen(true)
       refreshSavedDesigns()
     },
@@ -700,12 +740,12 @@ function DesignerCanvas() {
 
     const cleanName = designName.trim()
     if (!cleanName) {
-      setModalError('Please enter a name for your infrastructure design.')
+      setModalError("Please enter a name for your infrastructure design.")
       return
     }
 
     setSavingDesign(true)
-    setModalError('')
+    setModalError("")
 
     const payload = {
       name: cleanName,
@@ -722,17 +762,16 @@ function DesignerCanvas() {
 
       setActiveDesignId(saved.id)
       setDesignName(saved.name)
-      setDesignDescription(saved.description || '')
+      setDesignDescription(saved.description || "")
       setIsDesignModalOpen(false)
       await refreshSavedDesigns()
-      clearLocalDraft().catch(() => {})
-      setAutoSaveStatus('idle')
+      persistWorkingSnapshotNow(nodes, edges, saved.name, saved.description || "", saved.id)
       showFeedback(
-        'success',
-        `${activeDesignId && !saveAsNew ? 'Updated' : 'Saved'} design "${saved.name}" (#${saved.id}) in PostgreSQL.`,
+        "success",
+        `${activeDesignId && !saveAsNew ? "Updated" : "Saved"} design "${saved.name}" (#${saved.id}) in PostgreSQL.`,
       )
     } catch (err) {
-      setModalError(err.message || 'Failed to save infrastructure design.')
+      setModalError(err.message || "Failed to save infrastructure design.")
     } finally {
       setSavingDesign(false)
     }
@@ -742,18 +781,18 @@ function DesignerCanvas() {
     if (activeDesignId) {
       handleSaveDesignSubmit(null, false)
     } else {
-      openModal('save')
+      openModal("save")
     }
   }
 
   const handleLoadDesign = async (designId) => {
     setBusyDesignId(designId)
-    setModalError('')
+    setModalError("")
     try {
       const design = await fetchDesignById(designId)
       const restoredNodes = (design.nodes || []).map((node) => ({
         ...node,
-        type: node.type || 'infrastructure',
+        type: node.type || "infrastructure",
         selected: false,
       }))
       const restoredEdges = (design.edges || []).map((edge) => ({
@@ -768,22 +807,29 @@ function DesignerCanvas() {
       setEdges(restoredEdges)
       setActiveDesignId(design.id)
       setDesignName(design.name)
-      setDesignDescription(design.description || '')
+      setDesignDescription(design.description || "")
+      persistWorkingSnapshotNow(
+        restoredNodes,
+        restoredEdges,
+        design.name,
+        design.description || "",
+        design.id,
+      )
       resetHistory(
         `Loaded "${design.name}"`,
         restoredNodes,
         restoredEdges,
         design.name,
-        design.description || '',
+        design.description || "",
       )
       setIsDesignModalOpen(false)
       showFeedback(
-        'success',
+        "success",
         `Loaded design "${design.name}" (${restoredNodes.length} nodes, ${restoredEdges.length} connections).`,
       )
       setTimeout(() => fitView({ padding: 0.2, duration: 300 }), 60)
     } catch (err) {
-      setModalError(err.message || 'Failed to load infrastructure design.')
+      setModalError(err.message || "Failed to load infrastructure design.")
     } finally {
       setBusyDesignId(null)
     }
@@ -791,39 +837,64 @@ function DesignerCanvas() {
 
   const handleDeleteSavedDesign = async (design) => {
     setBusyDesignId(design.id)
-    setModalError('')
+    setModalError("")
     try {
       await deleteDesign(design.id)
       if (activeDesignId === design.id) {
         setActiveDesignId(null)
       }
       await refreshSavedDesigns()
-      showFeedback('success', `Deleted saved design "${design.name}".`)
+      showFeedback("success", `Deleted saved design "${design.name}".`)
     } catch (err) {
-      setModalError(err.message || 'Failed to delete saved design.')
+      setModalError(err.message || "Failed to delete saved design.")
     } finally {
       setBusyDesignId(null)
     }
   }
 
-  // Module 9.9.3 — Check IndexedDB for an existing local draft on startup
+  // Automatic restoration of active workspace when returning from Dashboard/Overview
   useEffect(() => {
     let cancelled = false
     loadLocalDraft()
       .then((draft) => {
-        if (!cancelled && isDraftMeaningful(draft)) {
+        if (cancelled || !isDraftMeaningful(draft)) return
+
+        if (prefs.autoRestoreCanvas) {
+          const restoredNodes = (draft.nodes || []).map((node) => ({
+            ...node,
+            type: node.type || "infrastructure",
+            selected: false,
+          }))
+          const restoredEdges = (draft.edges || []).map((edge) => ({
+            ...edge,
+            selected: false,
+          }))
+          setNodes(restoredNodes)
+          setEdges(restoredEdges)
+          setActiveDesignId(draft.sourceDesignId || null)
+          setDesignName(draft.name || "Untitled Architecture")
+          setDesignDescription(draft.description || "")
+          resetHistory(
+            `Restored workspace "${draft.name || "Untitled Architecture"}"`,
+            restoredNodes,
+            restoredEdges,
+            draft.name || "Untitled Architecture",
+            draft.description || "",
+          )
+          setAutoSaveStatus("saved")
+          setLastDraftSavedAt(draft.savedAt || new Date().toISOString())
+          setTimeout(() => fitView({ padding: 0.2, duration: 250 }), 60)
+        } else {
           setRecoverableDraft(draft)
         }
       })
-      .catch(() => {
-        // IndexedDB unavailable in restricted browser mode
-      })
+      .catch(() => {})
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [fitView, prefs.autoRestoreCanvas, resetHistory, setEdges, setNodes])
 
-  // Module 9.9.3 — Debounced IndexedDB auto-save on canvas/metadata changes
+  // Debounced IndexedDB auto-save on canvas/metadata changes
   useEffect(() => {
     if (!hasMountedAutoSaveRef.current) {
       hasMountedAutoSaveRef.current = true
@@ -831,7 +902,7 @@ function DesignerCanvas() {
     }
     if (recoverableDraft) return
 
-    setAutoSaveStatus('saving')
+    setAutoSaveStatus("saving")
     const timer = window.setTimeout(() => {
       saveLocalDraft({
         sourceDesignId: activeDesignId,
@@ -841,13 +912,13 @@ function DesignerCanvas() {
         edges,
       })
         .then((record) => {
-          setAutoSaveStatus('saved')
+          setAutoSaveStatus("saved")
           setLastDraftSavedAt(record.savedAt)
         })
         .catch(() => {
-          setAutoSaveStatus('error')
+          setAutoSaveStatus("error")
         })
-    }, 900)
+    }, 550)
 
     return () => window.clearTimeout(timer)
   }, [activeDesignId, designDescription, designName, edges, nodes, recoverableDraft])
@@ -856,7 +927,7 @@ function DesignerCanvas() {
     if (!recoverableDraft) return
     const restoredNodes = (recoverableDraft.nodes || []).map((node) => ({
       ...node,
-      type: node.type || 'infrastructure',
+      type: node.type || "infrastructure",
       selected: false,
     }))
     const restoredEdges = (recoverableDraft.edges || []).map((edge) => ({
@@ -869,21 +940,21 @@ function DesignerCanvas() {
     setIsValidationOpen(false)
     setNodes(restoredNodes)
     setEdges(restoredEdges)
-    setActiveDesignId(null)
-    setDesignName(recoverableDraft.name || 'Recovered Architecture')
-    setDesignDescription(recoverableDraft.description || '')
+    setActiveDesignId(recoverableDraft.sourceDesignId || null)
+    setDesignName(recoverableDraft.name || "Recovered Architecture")
+    setDesignDescription(recoverableDraft.description || "")
     resetHistory(
       `Recovered draft "${recoverableDraft.name}"`,
       restoredNodes,
       restoredEdges,
-      recoverableDraft.name || 'Recovered Architecture',
-      recoverableDraft.description || '',
+      recoverableDraft.name || "Recovered Architecture",
+      recoverableDraft.description || "",
     )
     setRecoverableDraft(null)
-    setAutoSaveStatus('saved')
+    setAutoSaveStatus("saved")
     setLastDraftSavedAt(recoverableDraft.savedAt || new Date().toISOString())
     showFeedback(
-      'success',
+      "success",
       `Recovered local draft "${recoverableDraft.name}" (${restoredNodes.length} resources, ${restoredEdges.length} connections).`,
     )
     setTimeout(() => fitView({ padding: 0.2, duration: 300 }), 60)
@@ -892,8 +963,8 @@ function DesignerCanvas() {
   const handleDiscardRecoveredDraft = useCallback(() => {
     setRecoverableDraft(null)
     clearLocalDraft().catch(() => {})
-    setAutoSaveStatus('idle')
-    showFeedback('success', 'Discarded previous local draft.')
+    setAutoSaveStatus("idle")
+    showFeedback("success", "Discarded previous local draft.")
   }, [showFeedback])
 
   useEffect(() => {
@@ -906,12 +977,11 @@ function DesignerCanvas() {
         setIsExportMenuOpen(false)
       }
     }
-    window.document.addEventListener('mousedown', handleOutsideClick)
+    window.document.addEventListener("mousedown", handleOutsideClick)
     return () =>
-      window.document.removeEventListener('mousedown', handleOutsideClick)
+      window.document.removeEventListener("mousedown", handleOutsideClick)
   }, [isExportMenuOpen])
 
-  // Phase 9.8 — Export & Import handlers
   const handleExportJSON = () => {
     setIsExportMenuOpen(false)
     try {
@@ -922,9 +992,9 @@ function DesignerCanvas() {
         edges,
       })
       downloadArchitectureJSON(doc, designName)
-      showFeedback('success', `Exported "${doc.design.name}" as JSON.`)
+      showFeedback("success", `Exported "${doc.design.name}" as JSON.`)
     } catch (err) {
-      showFeedback('error', err.message || 'Failed to export JSON.')
+      showFeedback("error", err.message || "Failed to export JSON.")
     }
   }
 
@@ -933,28 +1003,28 @@ function DesignerCanvas() {
     setExportingFormat(format)
     try {
       const targetEl =
-        canvasContainerRef.current?.querySelector('.react-flow') ||
+        canvasContainerRef.current?.querySelector(".react-flow") ||
         canvasContainerRef.current
-      if (format === 'svg') {
+      if (format === "svg") {
         await downloadArchitectureSVG(targetEl, designName)
-        showFeedback('success', `Exported "${designName}" as SVG diagram.`)
+        showFeedback("success", `Exported "${designName}" as SVG diagram.`)
       } else {
         await downloadArchitecturePNG(targetEl, designName)
-        showFeedback('success', `Exported "${designName}" as PNG image.`)
+        showFeedback("success", `Exported "${designName}" as PNG image.`)
       }
     } catch (err) {
       showFeedback(
-        'error',
+        "error",
         err.message || `Failed to export ${format.toUpperCase()}.`,
       )
     } finally {
-      setExportingFormat('')
+      setExportingFormat("")
     }
   }
 
   const handleTriggerImport = () => {
     if (fileInputRef.current) {
-      fileInputRef.current.value = ''
+      fileInputRef.current.value = ""
       fileInputRef.current.click()
     }
   }
@@ -974,9 +1044,9 @@ function DesignerCanvas() {
         valid: false,
         errors: [
           {
-            severity: 'error',
-            code: 'file-read-error',
-            message: 'Unable to read the selected architecture file.',
+            severity: "error",
+            code: "file-read-error",
+            message: "Unable to read the selected architecture file.",
             itemId: null,
           },
         ],
@@ -989,7 +1059,7 @@ function DesignerCanvas() {
   const handleCancelImport = () => {
     if (isImporting) return
     setImportPreviewResult(null)
-    setImportFileName('')
+    setImportFileName("")
   }
 
   const handleConfirmImport = () => {
@@ -1018,10 +1088,10 @@ function DesignerCanvas() {
         description,
       )
       setImportPreviewResult(null)
-      setImportFileName('')
+      setImportFileName("")
 
       showFeedback(
-        'success',
+        "success",
         `Imported "${name}" as an unsaved draft (${importedNodes.length} resources, ${importedEdges.length} connections).`,
       )
       setTimeout(() => fitView({ padding: 0.2, duration: 300 }), 60)
@@ -1030,14 +1100,13 @@ function DesignerCanvas() {
     }
   }
 
-  // Module 9.9.1 — Load starter blueprint safely as an unsaved draft
   const handleLoadTemplate = (template) => {
     const validation = validateArchitectureDocument(template.document)
     if (!validation.valid || !validation.architecture) {
       showFeedback(
-        'error',
+        "error",
         validation.errors?.[0]?.message ||
-          'Selected template failed structure validation.',
+          "Selected template failed structure validation.",
       )
       return
     }
@@ -1063,7 +1132,7 @@ function DesignerCanvas() {
     setIsTemplateModalOpen(false)
 
     showFeedback(
-      'success',
+      "success",
       `Loaded blueprint "${name}" as an unsaved draft (${tplNodes.length} resources, ${tplEdges.length} connections).`,
     )
     setTimeout(() => fitView({ padding: 0.2, duration: 300 }), 60)
@@ -1077,17 +1146,19 @@ function DesignerCanvas() {
     setNodes(freshNodes)
     setEdges([])
     setActiveDesignId(null)
-    setDesignName('Untitled Architecture')
-    setDesignDescription('')
+    setDesignName("Untitled Architecture")
+    setDesignDescription("")
+    clearLocalDraft().catch(() => {})
+    setAutoSaveStatus("idle")
     resetHistory(
-      'Started new design canvas',
+      "Started new design canvas",
       freshNodes,
       [],
-      'Untitled Architecture',
-      '',
+      "Untitled Architecture",
+      "",
     )
     setIsDesignModalOpen(false)
-    showFeedback('success', 'Started a fresh design canvas.')
+    showFeedback("success", "Started a fresh design canvas.")
     setTimeout(() => fitView({ padding: 0.2, duration: 300 }), 60)
   }
 
@@ -1146,29 +1217,27 @@ function DesignerCanvas() {
         const onTrafficPath = trafficEdgeSet.has(edge.id)
         if (!edgeStatus && !onTrafficPath) return edge
 
-        let stroke = '#7c8ba5'
+        let stroke = theme === "light" ? "#0d9488" : "#14b8a6"
         let strokeDasharray
         if (onTrafficPath) {
-          stroke = '#35d39a'
-        } else if (edgeStatus === 'FAILED' || edgeStatus === 'DISCONNECTED') {
-          stroke = '#ff6b7a'
-          strokeDasharray = '6 4'
-        } else if (edgeStatus === 'CONNECTED') {
-          stroke = '#8b7cff'
+          stroke = "#10b981"
+        } else if (edgeStatus === "FAILED" || edgeStatus === "DISCONNECTED") {
+          stroke = "#ef4444"
+          strokeDasharray = "6 4"
         }
 
         return {
           ...edge,
-          animated: onTrafficPath || edgeStatus === 'CONNECTED',
+          animated: onTrafficPath || edgeStatus === "CONNECTED",
           style: {
             ...(edge.style || {}),
             stroke,
-            strokeWidth: onTrafficPath ? 3 : 2,
+            strokeWidth: onTrafficPath ? 3.2 : 2.2,
             strokeDasharray,
           },
         }
       }),
-    [edges, simEdgeStatusMap, trafficEdgeSet],
+    [edges, simEdgeStatusMap, theme, trafficEdgeSet],
   )
   const selectedEdgeCount = selectedEdges.length
   const hasSelection = selectedCount > 0 || selectedEdgeCount > 0
@@ -1181,6 +1250,8 @@ function DesignerCanvas() {
   const openConfigureForSelected = useCallback(() => {
     if (selectedNodes.length === 1) {
       setIsValidationOpen(false)
+      setIsSimulationOpen(false)
+      setIsAnalysisOpen(false)
       setConfiguringNodeId(selectedNodes[0].id)
     }
   }, [selectedNodes])
@@ -1193,37 +1264,60 @@ function DesignerCanvas() {
     <div className="designer-page">
       <header className="designer-topbar">
         <div className="designer-brand">
-          <a href="/" className="designer-back" aria-label="Back to dashboard">
+          <a
+            href="/"
+            className="designer-back"
+            aria-label="Back to dashboard"
+            onClick={() =>
+              persistWorkingSnapshotNow(
+                nodes,
+                edges,
+                designName,
+                designDescription,
+                activeDesignId,
+              )
+            }
+          >
             ←
           </a>
 
-          <div className="designer-brand-mark">C</div>
+          <img
+            src="/cloudlab-logo.png"
+            alt="CloudLab Logo"
+            className="designer-brand-logo"
+          />
 
           <div>
             <strong>CloudLab</strong>
             <span>Infrastructure Designer</span>
           </div>
+
+          <button
+            type="button"
+            className={`lean-pill-btn ${isLibraryOpen ? "active" : ""}`}
+            onClick={() => setIsLibraryOpen((open) => !open)}
+            title="Show or collapse the Component Library drawer"
+          >
+            {isLibraryOpen ? "◀ Library" : "▶ Library"}
+          </button>
         </div>
 
         <div className="designer-topbar-center">
           <span className="designer-live-dot" />
-          <span>{designName}</span>
+          <strong>{designName}</strong>
           {activeDesignId ? (
             <span className="design-id-pill">Saved #{activeDesignId}</span>
           ) : (
             <span className="design-id-pill unsaved">Unsaved draft</span>
           )}
 
-          {autoSaveStatus === 'saving' && (
-            <span className="autosave-pill saving">Saving draft...</span>
+          {autoSaveStatus === "saving" && (
+            <span className="autosave-pill saving">Syncing...</span>
           )}
-          {autoSaveStatus === 'saved' && lastDraftSavedAt && (
+          {autoSaveStatus === "saved" && lastDraftSavedAt && (
             <span className="autosave-pill saved">
-              Draft saved · {new Date(lastDraftSavedAt).toLocaleTimeString()}
+              Auto-saved · {new Date(lastDraftSavedAt).toLocaleTimeString()}
             </span>
-          )}
-          {autoSaveStatus === 'error' && (
-            <span className="autosave-pill error">Draft save failed</span>
           )}
         </div>
 
@@ -1239,18 +1333,34 @@ function DesignerCanvas() {
 
           <button
             type="button"
-            className={`canvas-action ${isSimulationOpen ? 'primary' : 'secondary'}`}
-            onClick={() => setIsSimulationOpen((prev) => !prev)}
+            className="canvas-action secondary"
+            onClick={toggleTheme}
+            title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
+          >
+            {theme === "dark" ? "☀" : "☾"}
+          </button>
+
+          <button
+            type="button"
+            className={`canvas-action ${isSimulationOpen ? "primary" : "secondary"}`}
+            onClick={() => {
+              setConfiguringNodeId(null)
+              setIsValidationOpen(false)
+              setIsAnalysisOpen(false)
+              setIsAnalysisOpen(false); setIsShareModalOpen(false); setIsDeployModalOpen(false); setIsSimulationOpen((prev) => !prev)
+            }}
           >
             Simulate
           </button>
 
           <button
             type="button"
-            className={`canvas-action ${isAnalysisOpen ? 'primary' : 'secondary'}`}
+            className={`canvas-action ${isAnalysisOpen ? "primary" : "secondary"}`}
             onClick={() => {
+              setConfiguringNodeId(null)
+              setIsValidationOpen(false)
               setIsSimulationOpen(false)
-              setIsAnalysisOpen((prev) => !prev)
+              setIsSimulationOpen(false); setIsShareModalOpen(false); setIsDeployModalOpen(false); setIsAnalysisOpen((prev) => !prev)
             }}
           >
             Analyze
@@ -1261,11 +1371,11 @@ function DesignerCanvas() {
             className="canvas-action secondary"
             onClick={() => {
               if (!activeDesignId) {
-                showFeedback('error', 'Save your architecture first before generating a share link.')
-                openModal('save')
+                showFeedback("error", "Save your architecture first before generating a share link.")
+                openModal("save")
                 return
               }
-              setIsShareModalOpen(true)
+              setIsSimulationOpen(false); setIsAnalysisOpen(false); setIsDeployModalOpen(false); setIsShareModalOpen(true)
             }}
           >
             Share
@@ -1276,12 +1386,12 @@ function DesignerCanvas() {
             className="canvas-action secondary"
             onClick={() => {
               if (!activeDesignId) {
-                showFeedback('error', 'Save your architecture first before preparing a deployment plan.')
-                openModal('save')
+                showFeedback("error", "Save your architecture first before preparing a deployment plan.")
+                openModal("save")
                 return
               }
               runDesignValidation(nodes, edges, false)
-              setIsDeployModalOpen(true)
+              setIsSimulationOpen(false); setIsAnalysisOpen(false); setIsShareModalOpen(false); setIsDeployModalOpen(true)
             }}
           >
             Deploy
@@ -1302,7 +1412,7 @@ function DesignerCanvas() {
             onClick={handleTriggerImport}
             title="Import architecture from JSON file"
           >
-            Import JSON
+            Import
           </button>
 
           <div className="export-dropdown" ref={exportDropdownRef}>
@@ -1315,8 +1425,8 @@ function DesignerCanvas() {
               title="Export architecture as JSON, SVG, or PNG"
             >
               {exportingFormat
-                ? `Exporting ${exportingFormat.toUpperCase()}...`
-                : 'Export ▾'}
+                ? `Exporting...`
+                : "Export ▾"}
             </button>
 
             {isExportMenuOpen && (
@@ -1332,7 +1442,7 @@ function DesignerCanvas() {
                 <button
                   type="button"
                   role="menuitem"
-                  onClick={() => handleExportImage('svg')}
+                  onClick={() => handleExportImage("svg")}
                 >
                   <strong>Export SVG</strong>
                   <span>Scalable vector diagram</span>
@@ -1340,7 +1450,7 @@ function DesignerCanvas() {
                 <button
                   type="button"
                   role="menuitem"
-                  onClick={() => handleExportImage('png')}
+                  onClick={() => handleExportImage("png")}
                 >
                   <strong>Export PNG</strong>
                   <span>High-resolution canvas snapshot</span>
@@ -1361,7 +1471,7 @@ function DesignerCanvas() {
           <button
             type="button"
             className="canvas-action secondary"
-            onClick={() => openModal('load')}
+            onClick={() => openModal("load")}
             title="Browse and load saved designs"
           >
             Load ({savedDesigns.length})
@@ -1374,157 +1484,162 @@ function DesignerCanvas() {
             disabled={savingDesign}
             title="Save design to PostgreSQL"
           >
-            {savingDesign ? 'Saving...' : activeDesignId ? 'Save' : 'Save Design'}
+            {savingDesign ? "Saving..." : activeDesignId ? "Save" : "Save Design"}
           </button>
 
           {activeDesignId && (
             <button
               type="button"
               className="canvas-action secondary"
-              onClick={() => openModal('save')}
+              onClick={() => openModal("save")}
               title="Edit name/description or save a copy"
             >
               Save As
             </button>
           )}
 
-          <a href="/" className="dashboard-link">
+          <a
+            href="/"
+            className="dashboard-link"
+            onClick={() =>
+              persistWorkingSnapshotNow(
+                nodes,
+                edges,
+                designName,
+                designDescription,
+                activeDesignId,
+              )
+            }
+          >
             Overview
           </a>
         </div>
       </header>
 
       <div className="designer-workspace">
-        <aside className="designer-sidebar">
-          <div className="designer-sidebar-heading">
-            <span>CANVAS TOOLS</span>
-            <span className="tool-count">{nodes.length}</span>
-          </div>
-
-          <div className="designer-tool-section component-library">
-            <div className="library-heading">
-              <div>
-                <h3>Component Library</h3>
-                <p>Search, select or drag resources onto the canvas.</p>
-              </div>
-
-              <span className="library-total">
-                {COMPONENT_CATALOG.length}
-              </span>
+        {isLibraryOpen && (
+          <aside className="designer-sidebar">
+            <div className="designer-sidebar-heading">
+              <span>COMPONENT LIBRARY</span>
+              <button
+                type="button"
+                className="library-collapse-btn"
+                onClick={() => setIsLibraryOpen(false)}
+                title="Collapse Component Library to expand canvas"
+              >
+                ✕
+              </button>
             </div>
 
-            <label className="library-search">
-              <span aria-hidden="true">⌕</span>
-              <input
-                type="search"
-                placeholder="Search components..."
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                aria-label="Search infrastructure components"
-              />
-            </label>
-
-            <div className="library-categories" aria-label="Component categories">
-              {COMPONENT_CATEGORIES.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  className={`category-filter ${
-                    activeCategory === category ? 'active' : ''
-                  }`}
-                  onClick={() => setActiveCategory(category)}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-
-            <div className="library-results" aria-live="polite">
-              <div className="library-results-heading">
-                <span>
-                  {activeCategory === 'All' ? 'ALL RESOURCES' : activeCategory.toUpperCase()}
-                </span>
-                <span>{filteredComponents.length} items</span>
-              </div>
-
-              {filteredComponents.length > 0 ? (
-                filteredComponents.map((component) => (
-                  <button
-                    key={component.id}
-                    className="component-tool"
-                    type="button"
-                    draggable
-                    onClick={() => addNode(component)}
-                    onDragStart={(event) => onDragStart(event, component)}
-                    title={`Add or drag ${component.label} to the canvas`}
-                  >
-                    <span className={`tool-icon ${component.color}`}>
-                      {component.icon}
-                    </span>
-
-                    <span>
-                      <strong>{component.label}</strong>
-                      <small>{component.description}</small>
-                    </span>
-
-                    <span className="tool-plus">+</span>
-                  </button>
-                ))
-              ) : (
-                <div className="library-empty">
-                  <span>⌕</span>
-                  <strong>No components found</strong>
-                  <small>Try another search or category.</small>
+            <div className="designer-tool-section component-library">
+              <div className="library-heading">
+                <div>
+                  <h3>Cloud Resources</h3>
+                  <p>Click or drag components onto the canvas.</p>
                 </div>
-              )}
+
+                <span className="library-total">
+                  {COMPONENT_CATALOG.length}
+                </span>
+              </div>
+
+              <label className="library-search">
+                <span aria-hidden="true">⌕</span>
+                <input
+                  type="search"
+                  placeholder="Search AWS, PostgreSQL, Redis..."
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  aria-label="Search infrastructure components"
+                />
+              </label>
+
+              <div className="library-categories" aria-label="Component categories">
+                {COMPONENT_CATEGORIES.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    className={`category-filter ${
+                      activeCategory === category ? "active" : ""
+                    }`}
+                    onClick={() => setActiveCategory(category)}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+
+              <div className="library-results" aria-live="polite">
+                <div className="library-results-heading">
+                  <span>
+                    {activeCategory === "All" ? "ALL RESOURCES" : activeCategory.toUpperCase()}
+                  </span>
+                  <span>{filteredComponents.length} items</span>
+                </div>
+
+                {filteredComponents.length > 0 ? (
+                  filteredComponents.map((component) => (
+                    <button
+                      key={component.id}
+                      className="component-tool"
+                      type="button"
+                      draggable
+                      onClick={() => addNode(component)}
+                      onDragStart={(event) => onDragStart(event, component)}
+                      title={`Add or drag ${component.label} to the canvas`}
+                    >
+                      <span className={`tool-icon ${component.color}`}>
+                        <ComponentLogo
+                          componentId={component.id}
+                          fallbackIcon={component.icon}
+                        />
+                      </span>
+
+                      <span>
+                        <strong>{component.label}</strong>
+                        <small>{component.description}</small>
+                      </span>
+
+                      <span className="tool-plus">+</span>
+                    </button>
+                  ))
+                ) : (
+                  <div className="library-empty">
+                    <span>⌕</span>
+                    <strong>No components found</strong>
+                    <small>Try another search or category.</small>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
 
-          <div className="designer-sidebar-section">
-            <h3>Canvas information</h3>
+            <div className="designer-sidebar-section">
+              <h3>Canvas summary</h3>
 
-            <div className="canvas-info-row">
-              <span>Components</span>
-              <strong>{nodes.length}</strong>
+              <div className="canvas-info-row">
+                <span>Components</span>
+                <strong>{nodes.length}</strong>
+              </div>
+
+              <div className="canvas-info-row">
+                <span>Connections</span>
+                <strong>{edges.length}</strong>
+              </div>
+
+              <div className="canvas-info-row">
+                <span>Saved Designs</span>
+                <strong>{savedDesigns.length}</strong>
+              </div>
             </div>
-
-            <div className="canvas-info-row">
-              <span>Connections</span>
-              <strong>{edges.length}</strong>
-            </div>
-
-            <div className="canvas-info-row">
-              <span>Saved Designs</span>
-              <strong>{savedDesigns.length}</strong>
-            </div>
-
-            <div className="canvas-info-row">
-              <span>Selected</span>
-              <strong>
-                {selectedCount > 0
-                  ? `${selectedCount} node${selectedCount > 1 ? 's' : ''}`
-                  : selectedEdgeCount > 0
-                    ? `${selectedEdgeCount} link${selectedEdgeCount > 1 ? 's' : ''}`
-                    : '0'}
-              </strong>
-            </div>
-          </div>
-
-          <div className="designer-sidebar-note">
-            <span>ⓘ</span>
-            <p>
-              Click Validate Design to inspect configuration, connectivity,
-              and architecture health before simulation.
-            </p>
-          </div>
-        </aside>
+          </aside>
+        )}
 
         <main className="designer-main">
           <div className="canvas-heading">
             <div>
               <div className="canvas-eyebrow">VISUAL WORKSPACE</div>
               <h1>Infrastructure Canvas</h1>
-              <p>Connect, configure, validate, and persist your cloud architecture.</p>
+              <p>Connect, configure, validate, simulate, and deploy your cloud architecture.</p>
             </div>
 
             <div className="canvas-actions">
@@ -1653,7 +1768,7 @@ function DesignerCanvas() {
                 onEdgesChange={onEdgesChange}
                 onNodeDragStop={(_event, movedNode) =>
                   recordHistory(
-                    `Moved ${movedNode?.data?.label || 'resource'}`,
+                    `Moved ${movedNode?.data?.label || "resource"}`,
                     nodes,
                     edges,
                   )
@@ -1668,17 +1783,17 @@ function DesignerCanvas() {
                 nodesConnectable
                 nodesDraggable
                 elementsSelectable
-                deleteKeyCode={['Delete', 'Backspace']}
+                deleteKeyCode={["Delete", "Backspace"]}
                 panOnDrag
                 zoomOnScroll
                 selectionOnDrag={false}
-                proOptions={{ hideAttribution: false }}
+                proOptions={{ hideAttribution: true }}
               >
                 <Background
                   variant={BackgroundVariant.Dots}
                   gap={22}
-                  size={1}
-                  color="#35405b"
+                  size={1.2}
+                  color={theme === "light" ? "#cbd5e1" : "#35405b"}
                 />
 
                 <Controls
@@ -1686,30 +1801,37 @@ function DesignerCanvas() {
                   position="bottom-left"
                 />
 
-                <MiniMap
-                  position="bottom-right"
-                  pannable
-                  zoomable
-                  nodeColor={(node) => {
-                    if (node.data?.validationStatus === 'error') return '#ff6b7a'
-                    if (node.data?.validationStatus === 'warning') return '#f6a65c'
+                {prefs.showMinimap && (
+                  <MiniMap
+                    position="bottom-right"
+                    pannable
+                    zoomable
+                    style={{ width: 136, height: 84 }}
+                    nodeColor={(node) => {
+                      if (node.data?.validationStatus === "error") return "#ef4444"
+                      if (node.data?.validationStatus === "warning") return "#f59e0b"
 
-                    const colors = {
-                      purple: '#8b7cff',
-                      blue: '#54a9ef',
-                      green: '#35d39a',
-                      orange: '#f6a65c',
-                      cyan: '#4dc9d9',
-                      red: '#ff8992',
+                      const colors = {
+                        purple: "#8b7cff",
+                        blue: "#3b82f6",
+                        green: "#10b981",
+                        orange: "#f97316",
+                        cyan: "#06b6d4",
+                        red: "#ef4444",
+                      }
+
+                      return colors[node.data?.color] || "#8b7cff"
+                    }}
+                    maskColor={
+                      theme === "light"
+                        ? "rgba(241, 245, 249, 0.72)"
+                        : "rgba(8, 13, 25, 0.72)"
                     }
-
-                    return colors[node.data?.color] || '#8b7cff'
-                  }}
-                  maskColor="rgba(8, 13, 25, 0.72)"
-                />
+                  />
+                )}
 
                 <Panel position="top-left" className="canvas-hint">
-                  Connect handles · Configure resources · Click Validate Design to audit architecture
+                  Drag handles to connect · Select node &amp; click Configure · Validate before Deploy
                 </Panel>
               </ReactFlow>
             </div>
@@ -1733,15 +1855,48 @@ function DesignerCanvas() {
                 }}
               />
             )}
+
+            <SimulationPanel
+              isOpen={isSimulationOpen}
+              designId={activeDesignId}
+              designName={designName}
+              nodes={nodes}
+              edges={edges}
+              simulationSession={simulationSession}
+              onSimulationChange={setSimulationSession}
+              onClose={() => setIsSimulationOpen(false)}
+            />
+
+            <AnalysisPanel
+              isOpen={isAnalysisOpen}
+              designId={activeDesignId}
+              designName={designName}
+              nodes={nodes}
+              edges={edges}
+              simulationSession={simulationSession}
+              onApplyProposedDraft={(draft) => {
+                setActiveDesignId(null)
+                setDesignName(draft.name || `${designName} (HA Hardened Draft)`)
+                setNodes(draft.nodes || [])
+                setEdges(draft.edges || [])
+                setSimulationSession(null)
+                setIsAnalysisOpen(false)
+                showFeedback(
+                  "success",
+                  "Loaded proposed HA upgrade as a separate unsaved draft. Your original saved design remains untouched.",
+                )
+              }}
+              onClose={() => setIsAnalysisOpen(false)}
+            />
           </div>
 
           <div className="canvas-footer">
             <span>
               <span className="designer-live-dot" />
-              Canvas ready · {edges.length} connection{edges.length === 1 ? '' : 's'}
+              Canvas ready · {nodes.length} resource{nodes.length === 1 ? "" : "s"} · {edges.length} connection{edges.length === 1 ? "" : "s"}
             </span>
-            <span>Connect · Configure · Validate · Export · Import</span>
-            <span>Phase 10 · Infrastructure Simulation Engine</span>
+            <span>Connect · Configure · Validate · Simulate · Analyze · Deploy</span>
+            <span>CloudLab Visual Studio</span>
           </div>
         </main>
       </div>
@@ -1772,20 +1927,20 @@ function DesignerCanvas() {
             <div className="design-modal-tabs">
               <button
                 type="button"
-                className={`design-tab ${modalTab === 'save' ? 'active' : ''}`}
+                className={`design-tab ${modalTab === "save" ? "active" : ""}`}
                 onClick={() => {
-                  setModalTab('save')
-                  setModalError('')
+                  setModalTab("save")
+                  setModalError("")
                 }}
               >
                 Save Design
               </button>
               <button
                 type="button"
-                className={`design-tab ${modalTab === 'load' ? 'active' : ''}`}
+                className={`design-tab ${modalTab === "load" ? "active" : ""}`}
                 onClick={() => {
-                  setModalTab('load')
-                  setModalError('')
+                  setModalTab("load")
+                  setModalError("")
                   refreshSavedDesigns()
                 }}
               >
@@ -1795,7 +1950,7 @@ function DesignerCanvas() {
 
             {modalError && <div className="config-error">{modalError}</div>}
 
-            {modalTab === 'save' ? (
+            {modalTab === "save" ? (
               <form
                 className="design-modal-body"
                 onSubmit={(event) => handleSaveDesignSubmit(event, false)}
@@ -1826,7 +1981,7 @@ function DesignerCanvas() {
                   <span>Nodes: <strong>{nodes.length}</strong></span>
                   <span>Connections: <strong>{edges.length}</strong></span>
                   <span>
-                    Target: <strong>{activeDesignId ? `Design #${activeDesignId}` : 'New record'}</strong>
+                    Target: <strong>{activeDesignId ? `Design #${activeDesignId}` : "New record"}</strong>
                   </span>
                 </div>
 
@@ -1856,10 +2011,10 @@ function DesignerCanvas() {
                     disabled={savingDesign}
                   >
                     {savingDesign
-                      ? 'Saving...'
+                      ? "Saving..."
                       : activeDesignId
-                        ? 'Update Design'
-                        : 'Save Design'}
+                        ? "Update Design"
+                        : "Save Design"}
                   </button>
                 </div>
               </form>
@@ -1877,7 +2032,7 @@ function DesignerCanvas() {
                       <div
                         key={item.id}
                         className={`saved-design-card ${
-                          activeDesignId === item.id ? 'active' : ''
+                          activeDesignId === item.id ? "active" : ""
                         }`}
                       >
                         <div className="saved-design-meta">
@@ -1887,7 +2042,7 @@ function DesignerCanvas() {
                           </div>
                           {item.description && <p>{item.description}</p>}
                           <small>
-                            {item.node_count} nodes · {item.edge_count} connections · Updated{' '}
+                            {item.node_count} nodes · {item.edge_count} connections · Updated{" "}
                             {new Date(item.updated_at).toLocaleString()}
                           </small>
                         </div>
@@ -1899,7 +2054,7 @@ function DesignerCanvas() {
                             disabled={busyDesignId === item.id}
                             onClick={() => handleLoadDesign(item.id)}
                           >
-                            {busyDesignId === item.id ? 'Loading...' : 'Load'}
+                            {busyDesignId === item.id ? "Loading..." : "Load"}
                           </button>
 
                           <button
@@ -1927,39 +2082,6 @@ function DesignerCanvas() {
         onConfirm={handleConfirmImport}
         onCancel={handleCancelImport}
         importing={isImporting}
-      />
-
-      <AnalysisPanel
-        isOpen={isAnalysisOpen}
-        designId={activeDesignId}
-        designName={designName}
-        nodes={nodes}
-        edges={edges}
-        simulationSession={simulationSession}
-        onApplyProposedDraft={(draft) => {
-          setActiveDesignId(null)
-          setDesignName(draft.name || `${designName} (HA Hardened Draft)`)
-          setNodes(draft.nodes || [])
-          setEdges(draft.edges || [])
-          setSimulationSession(null)
-          setIsAnalysisOpen(false)
-          showFeedback(
-            'success',
-            'Loaded proposed HA upgrade as a separate unsaved draft. Your original saved design remains untouched.',
-          )
-        }}
-        onClose={() => setIsAnalysisOpen(false)}
-      />
-
-      <SimulationPanel
-        isOpen={isSimulationOpen}
-        designId={activeDesignId}
-        designName={designName}
-        nodes={nodes}
-        edges={edges}
-        simulationSession={simulationSession}
-        onSimulationChange={setSimulationSession}
-        onClose={() => setIsSimulationOpen(false)}
       />
 
       <ShareManagementModal

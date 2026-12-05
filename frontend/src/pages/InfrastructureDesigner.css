@@ -43,7 +43,7 @@
   place-items: center;
   border-radius: 10px;
   color: white;
-  background: linear-gradient(140deg, #8b7cff, #5945d8);
+  background: linear-gradient(140deg, #14b8a6, #5945d8);
   font-size: 18px;
   font-weight: 700;
 }
@@ -159,7 +159,7 @@
 }
 
 .component-tool:hover {
-  border-color: rgba(139, 124, 255, 0.25);
+  border-color: rgba(20, 184, 166, 0.25);
   background: rgba(108, 92, 231, 0.1);
 }
 
@@ -175,7 +175,7 @@
 
 .tool-icon.purple {
   color: #b8adff;
-  background: rgba(139, 124, 255, 0.15);
+  background: rgba(20, 184, 166, 0.15);
 }
 
 .tool-icon.blue {
@@ -249,7 +249,7 @@
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  border: 1px solid rgba(139, 124, 255, 0.15);
+  border: 1px solid rgba(20, 184, 166, 0.15);
   border-radius: 9px;
   color: #aa9fff;
   background: rgba(108, 92, 231, 0.07);
@@ -418,7 +418,7 @@
 
 .infrastructure-node.selected {
   border-color: #9a8cff;
-  box-shadow: 0 0 0 2px rgba(139, 124, 255, 0.18),
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.18),
     0 10px 28px rgba(0, 0, 0, 0.28);
 }
 
@@ -434,7 +434,7 @@
 
 .node-icon.purple {
   color: #b8adff;
-  background: rgba(139, 124, 255, 0.17);
+  background: rgba(20, 184, 166, 0.17);
 }
 
 .node-icon.blue {
@@ -495,7 +495,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #8b7cff;
+  background: #14b8a6;
 }
 
 @media (max-width: 900px) {
@@ -599,9 +599,9 @@
   min-width: 27px;
   height: 27px;
   padding: 0 7px;
-  border: 1px solid rgba(139, 124, 255, 0.3);
+  border: 1px solid rgba(20, 184, 166, 0.3);
   border-radius: 9px;
-  background: rgba(139, 124, 255, 0.12);
+  background: rgba(20, 184, 166, 0.12);
   color: #c5bbff;
   font-size: 12px;
   font-weight: 700;
@@ -621,8 +621,8 @@
 }
 
 .library-search:focus-within {
-  border-color: rgba(139, 124, 255, 0.65);
-  box-shadow: 0 0 0 3px rgba(139, 124, 255, 0.1);
+  border-color: rgba(20, 184, 166, 0.65);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
 }
 
 .library-search > span {
@@ -663,13 +663,13 @@
 }
 
 .category-filter:hover {
-  border-color: rgba(139, 124, 255, 0.45);
+  border-color: rgba(20, 184, 166, 0.45);
   color: #e2ddff;
 }
 
 .category-filter.active {
-  border-color: rgba(139, 124, 255, 0.5);
-  background: rgba(139, 124, 255, 0.16);
+  border-color: rgba(20, 184, 166, 0.5);
+  background: rgba(20, 184, 166, 0.16);
   color: #d4ccff;
 }
 
@@ -709,7 +709,7 @@
 
 .library-results .component-tool:focus-visible,
 .category-filter:focus-visible {
-  outline: 2px solid #8b7cff;
+  outline: 2px solid #14b8a6;
   outline-offset: 2px;
 }
 
@@ -786,7 +786,7 @@
 
 .tool-icon.purple,
 .node-icon.purple {
-  background: rgba(139, 124, 255, 0.14);
+  background: rgba(20, 184, 166, 0.14);
   color: #b4a7ff;
 }
 
@@ -868,7 +868,7 @@
 }
 
 .node-handle.source {
-  background: #8b7cff !important;
+  background: #14b8a6 !important;
 }
 
 .node-handle.target {
@@ -1001,7 +1001,7 @@
 .config-field input:focus,
 .config-field select:focus {
   outline: none;
-  border-color: #8b7cff;
+  border-color: #14b8a6;
 }
 
 .config-divider {
@@ -1125,8 +1125,8 @@
 }
 
 .design-tab.active {
-  border-color: rgba(139, 124, 255, 0.55);
-  background: rgba(139, 124, 255, 0.16);
+  border-color: rgba(20, 184, 166, 0.55);
+  background: rgba(20, 184, 166, 0.16);
   color: #e4deff;
 }
 
@@ -1410,8 +1410,8 @@
 }
 
 .validation-filter-btn.active {
-  border-color: rgba(139, 124, 255, 0.55);
-  background: rgba(139, 124, 255, 0.18);
+  border-color: rgba(20, 184, 166, 0.55);
+  background: rgba(20, 184, 166, 0.18);
   color: #e6e0ff;
 }
 
@@ -1476,7 +1476,7 @@
 }
 
 .validation-issue-card.suggestion {
-  border-left-color: #8b7cff;
+  border-left-color: #14b8a6;
 }
 
 .validation-issue-top {
@@ -1504,7 +1504,7 @@
 }
 
 .validation-severity-pill.suggestion {
-  background: rgba(139, 124, 255, 0.16);
+  background: rgba(20, 184, 166, 0.16);
   color: #c2b8ff;
 }
 
@@ -1547,9 +1547,9 @@
 
 .validation-locate-btn {
   padding: 3px 7px;
-  border: 1px solid rgba(139, 124, 255, 0.4);
+  border: 1px solid rgba(20, 184, 166, 0.4);
   border-radius: 6px;
-  background: rgba(139, 124, 255, 0.14);
+  background: rgba(20, 184, 166, 0.14);
   color: #d6ceff;
   font-size: 9px;
   font-weight: 600;
@@ -1558,7 +1558,7 @@
 }
 
 .validation-locate-btn:hover {
-  background: rgba(139, 124, 255, 0.25);
+  background: rgba(20, 184, 166, 0.25);
 }
 
 .validation-panel-footer {
@@ -1623,8 +1623,8 @@
 }
 
 .export-dropdown-menu button:hover {
-  border-color: rgba(139, 124, 255, 0.35);
-  background: rgba(139, 124, 255, 0.14);
+  border-color: rgba(20, 184, 166, 0.35);
+  background: rgba(20, 184, 166, 0.14);
 }
 
 .export-dropdown-menu strong {
@@ -1710,8 +1710,8 @@
 }
 
 .history-item.present {
-  border-color: #8b7cff;
-  background: rgba(139, 124, 255, 0.14);
+  border-color: #14b8a6;
+  background: rgba(20, 184, 166, 0.14);
 }
 
 .history-item.future {
@@ -1794,9 +1794,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border: 1px solid rgba(139, 124, 255, 0.35);
+  border: 1px solid rgba(20, 184, 166, 0.35);
   border-radius: 10px;
-  background: rgba(139, 124, 255, 0.1);
+  background: rgba(20, 184, 166, 0.1);
 }
 
 .draft-recovery-info {
@@ -1808,7 +1808,7 @@
 .draft-recovery-badge {
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(139, 124, 255, 0.24);
+  background: rgba(20, 184, 166, 0.24);
   color: #cfc7ff;
   font-size: 8px;
   font-weight: 700;
@@ -2042,7 +2042,7 @@
 }
 
 .log-step {
-  color: #8b7cff;
+  color: #14b8a6;
   white-space: nowrap;
 }
 
@@ -2119,7 +2119,7 @@
   z-index: 45;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(139, 124, 255, 0.35);
+  border: 1px solid rgba(20, 184, 166, 0.35);
   border-radius: 14px;
   background: rgba(13, 21, 38, 0.97);
   box-shadow: 0 22px 48px rgba(3, 7, 18, 0.72);
@@ -2202,8 +2202,8 @@
 
 .sim-tabs button.active {
   color: #f4f7ff;
-  border-bottom-color: #8b7cff;
-  background: rgba(139, 124, 255, 0.08);
+  border-bottom-color: #14b8a6;
+  background: rgba(20, 184, 166, 0.08);
 }
 
 .sim-drawer-body {
@@ -2438,7 +2438,7 @@
   margin-top: 8px;
   padding: 7px 9px;
   border-radius: 6px;
-  background: rgba(139, 124, 255, 0.12);
+  background: rgba(20, 184, 166, 0.12);
   color: #c5beff;
   font-size: 11.5px;
 }
@@ -2571,4 +2571,1196 @@
   font-weight: 700;
   font-size: 12.5px;
   white-space: nowrap;
+}
+
+/* =========================================
+   PHASE 15.9 - EMERALD/SAPPHIRE PALETTE, LEAN TOPBAR & STUDIO DRAWERS
+========================================= */
+
+.designer-page {
+  background: var(--bg-app);
+  color: var(--text-primary);
+}
+
+.designer-topbar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 8px 16px;
+  gap: 10px;
+}
+
+.designer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.designer-brand > div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.designer-brand strong {
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+.designer-brand span {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.designer-back {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  font-size: 13px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.designer-brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  background: #071322;
+  flex-shrink: 0;
+}
+
+.lean-pill-btn {
+  padding: 5px 10px !important;
+  border-radius: 7px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.lean-pill-btn.active,
+.lean-pill-btn:hover {
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  color: #ffffff !important;
+  border-color: transparent;
+}
+
+/* Replace purple buttons/pills across Designer with Emerald + Sapphire */
+.canvas-action.primary {
+  background: linear-gradient(135deg, #0ea5e9, #10b981) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25);
+}
+
+.canvas-action.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0284c7, #059669) !important;
+}
+
+.canvas-action.validate {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  color: #34d399 !important;
+}
+
+[data-theme="light"] .canvas-action.validate {
+  background: #d1fae5 !important;
+  border-color: #10b981 !important;
+  color: #065f46 !important;
+}
+
+.validate-btn-count {
+  background: #059669 !important;
+  color: #ffffff !important;
+}
+
+.autosave-pill.saved {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #34d399 !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+[data-theme="light"] .autosave-pill.saved {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #6ee7b7 !important;
+}
+
+[data-theme="light"] .canvas-feedback.success {
+  background: #d1fae5 !important;
+  border-color: #10b981 !important;
+  color: #064e3b !important;
+  font-weight: 600;
+}
+
+[data-theme="light"] .canvas-feedback.error {
+  background: #fee2e2 !important;
+  border-color: #ef4444 !important;
+  color: #7f1d1d !important;
+  font-weight: 600;
+}
+
+.category-filter.active {
+  background: linear-gradient(135deg, #0ea5e9, #10b981) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+.infrastructure-node.selected {
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.28), 0 12px 26px rgba(2, 132, 199, 0.2) !important;
+}
+
+.node-handle {
+  background: #14b8a6 !important;
+  border-color: var(--bg-surface) !important;
+}
+
+.library-collapse-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+/* Sleek Slide-Over Studio Drawers for Simulation, Analyze & Validation */
+.canvas-workspace-body .simulation-drawer,
+.canvas-workspace-body .analysis-drawer,
+.canvas-workspace-body .validation-panel {
+  position: fixed !important;
+  top: 62px !important;
+  right: 16px !important;
+  bottom: 16px !important;
+  width: 420px !important;
+  max-width: calc(100vw - 32px) !important;
+  height: auto !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: -16px 12px 48px rgba(2, 8, 20, 0.55) !important;
+  z-index: 40 !important;
+  animation: studioSlideIn 0.22s ease-out;
+}
+
+@keyframes studioSlideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.sim-eyebrow,
+.analysis-eyebrow,
+.canvas-eyebrow,
+.eyebrow {
+  color: #14b8a6 !important;
+}
+
+[data-theme="light"] .sim-eyebrow,
+[data-theme="light"] .analysis-eyebrow,
+[data-theme="light"] .canvas-eyebrow,
+[data-theme="light"] .eyebrow {
+  color: #0f766e !important;
+}
+
+.sim-tabs button.active {
+  background: linear-gradient(135deg, #0ea5e9, #10b981) !important;
+  color: #ffffff !important;
+}
+
+.canvas-container .react-flow__minimap {
+  width: 132px !important;
+  height: 82px !important;
+  border-radius: 8px;
+}
+
+.canvas-container .react-flow__attribution {
+  display: none !important;
+}
+
+/* High-contrast Light Theme Overrides for Designer & Drawers */
+[data-theme="light"] .designer-page,
+[data-theme="light"] .designer-main {
+  background: var(--bg-app);
+  color: #0c2233;
+}
+
+[data-theme="light"] .designer-topbar,
+[data-theme="light"] .designer-sidebar,
+[data-theme="light"] .config-panel,
+[data-theme="light"] .validation-panel,
+[data-theme="light"] .design-modal,
+[data-theme="light"] .export-dropdown-menu,
+[data-theme="light"] .history-popover,
+[data-theme="light"] .simulation-drawer,
+[data-theme="light"] .analysis-drawer {
+  background: #ffffff !important;
+  border-color: rgba(15, 76, 92, 0.18) !important;
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .canvas-container {
+  background: #e8f2f6;
+  border-color: rgba(15, 76, 92, 0.16);
+}
+
+[data-theme="light"] .infrastructure-node {
+  background: linear-gradient(155deg, #ffffff, #f3f9fb);
+  border-color: #b6cedb;
+  box-shadow: 0 8px 20px rgba(12, 34, 51, 0.08);
+}
+
+[data-theme="light"] .node-content strong,
+[data-theme="light"] .canvas-heading h1,
+[data-theme="light"] .designer-brand strong,
+[data-theme="light"] .designer-topbar-center strong,
+[data-theme="light"] .component-tool strong,
+[data-theme="light"] .canvas-info-row strong,
+[data-theme="light"] .config-panel-header h3,
+[data-theme="light"] .validation-title-row h3,
+[data-theme="light"] .design-modal-header h3,
+[data-theme="light"] .saved-design-title strong,
+[data-theme="light"] .sim-header h3,
+[data-theme="light"] .analysis-header h3 {
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .node-description,
+[data-theme="light"] .canvas-heading p,
+[data-theme="light"] .component-tool small,
+[data-theme="light"] .node-footer,
+[data-theme="light"] .canvas-footer,
+[data-theme="light"] .sim-summary-text,
+[data-theme="light"] .sim-trace-box p,
+[data-theme="light"] .analysis-meta-row,
+[data-theme="light"] .analysis-rec-box {
+  color: #33556e !important;
+}
+
+[data-theme="light"] .component-tool,
+[data-theme="light"] .library-search,
+[data-theme="light"] .config-field input,
+[data-theme="light"] .config-field select,
+[data-theme="light"] .design-save-summary,
+[data-theme="light"] .saved-design-card,
+[data-theme="light"] .validation-stat-card,
+[data-theme="light"] .validation-issue-card,
+[data-theme="light"] .sim-lifecycle-bar,
+[data-theme="light"] .sim-tabs,
+[data-theme="light"] .sim-card,
+[data-theme="light"] .sim-resource-row,
+[data-theme="light"] .sim-compare-col,
+[data-theme="light"] .sim-metric-tile,
+[data-theme="light"] .analysis-finding-card,
+[data-theme="light"] .analysis-action-card,
+[data-theme="light"] .analysis-cost-banner,
+[data-theme="light"] .analysis-cost-row,
+[data-theme="light"] .analysis-region-select,
+[data-theme="light"] .canvas-action.secondary,
+[data-theme="light"] .dashboard-link,
+[data-theme="light"] .designer-back,
+[data-theme="light"] .category-filter {
+  background: #f3f9fb !important;
+  border-color: #b6cedb !important;
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .sim-status-pill,
+[data-theme="light"] .analysis-risk-pill {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #6ee7b7 !important;
+}
+
+/* === PHASE 16 POLISH: LIGHT TEMPLATES, LOAD/DELETE MODAL & FULL-WIDTH DEPLOY CONSOLE === */
+.theme-toggle {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  font-size: 15px !important;
+}
+
+/* Light Mode Template Library */
+[data-theme="light"] .template-modal,
+[data-theme="light"] .share-modal,
+[data-theme="light"] .deploy-modal {
+  background: #ffffff !important;
+  border-color: #b6cedb !important;
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .template-card,
+[data-theme="light"] .template-stat-box,
+[data-theme="light"] .template-node-row,
+[data-theme="light"] .template-search,
+[data-theme="light"] .template-cat-pill,
+[data-theme="light"] .share-link-card,
+[data-theme="light"] .deploy-job-card,
+[data-theme="light"] .deploy-plan-box,
+[data-theme="light"] .deploy-logs-box {
+  background: #f3f9fb !important;
+  border-color: #b6cedb !important;
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .template-card.selected {
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+
+[data-theme="light"] .template-modal h3,
+[data-theme="light"] .template-preview-pane h4,
+[data-theme="light"] .template-card strong,
+[data-theme="light"] .share-modal h3,
+[data-theme="light"] .deploy-modal h3 {
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .template-modal p,
+[data-theme="light"] .template-card p,
+[data-theme="light"] .template-node-row span {
+  color: #33556e !important;
+}
+
+/* Load / Save / Delete Design Manager High-Contrast Fix */
+.design-tab {
+  color: var(--text-primary) !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.design-tab.active {
+  background: linear-gradient(135deg, #0ea5e9, #10b981) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+.saved-design-id-pill {
+  background: rgba(14, 165, 233, 0.16) !important;
+  color: #0284c7 !important;
+  border: 1px solid rgba(14, 165, 233, 0.35) !important;
+}
+
+.saved-design-delete-btn {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border: 1px solid rgba(239, 68, 68, 0.45) !important;
+  color: #ef4444 !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="light"] .saved-design-delete-btn {
+  background: #fee2e2 !important;
+  border-color: #f87171 !important;
+  color: #b91c1c !important;
+}
+
+/* Full-Size Spacious Deployment Console (No Horizontal Scroll) */
+.deploy-modal {
+  width: min(1180px, 95vw) !important;
+  max-width: 95vw !important;
+  min-height: 78vh !important;
+  max-height: 90vh !important;
+  overflow-x: hidden !important;
+}
+
+.deploy-workspace-grid {
+  display: grid !important;
+  grid-template-columns: 300px minmax(0, 1fr) !important;
+  gap: 18px !important;
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+}
+
+.deploy-job-detail-pane,
+.deploy-plan-box,
+.deploy-logs-box,
+.deploy-log-line {
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+  word-break: break-word !important;
+}
+
+/* Spacious Full-View Deployment Console (Everything Visible Cleanly at Once) */
+.design-modal-backdrop:has(.deploy-modal) {
+  padding: 16px !important;
+}
+
+.deploy-modal {
+  width: min(1260px, 96vw) !important;
+  max-width: 96vw !important;
+  height: auto !important;
+  min-height: 84vh !important;
+  max-height: 92vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.deploy-modal .design-modal-body {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+.deploy-workspace-grid {
+  display: grid !important;
+  grid-template-columns: 310px minmax(0, 1fr) !important;
+  gap: 18px !important;
+  align-items: start !important;
+}
+
+.deploy-jobs-column,
+.deploy-job-detail-pane {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+
+.deploy-logs-box {
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+}
+
+.deploy-log-line {
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.45 !important;
+}
+
+@media (max-width: 900px) {
+  .deploy-workspace-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* === PHASE 18: FULL-VIEW DEPLOYMENT DASHBOARD (NO CRAMPED SCROLL) === */
+.deploy-modal {
+  width: min(1280px, 96vw) !important;
+  max-width: 96vw !important;
+  min-height: 85vh !important;
+  max-height: 92vh !important;
+}
+
+.deploy-modal-grid {
+  max-height: none !important;
+  overflow: visible !important;
+  grid-template-columns: 320px minmax(0, 1fr) !important;
+  gap: 20px !important;
+}
+
+.deploy-modal-body,
+.deploy-job-detail,
+.deploy-logs-panel,
+.deploy-plan-panel {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.deploy-logs-list,
+.deploy-log-output,
+pre.deploy-logs {
+  max-height: none !important;
+  overflow: visible !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+/* === PHASE 19: HIGH-CONTRAST LIGHT THEME TEMPLATES & SHARE MODAL === */
+[data-theme="light"] .template-modal,
+[data-theme="light"] .template-modal * {
+  color: #0c2233;
+}
+
+[data-theme="light"] .template-card {
+  background: #ffffff !important;
+  border-color: #b6cedb !important;
+}
+
+[data-theme="light"] .template-card.selected {
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+
+[data-theme="light"] .template-preview-pane,
+[data-theme="light"] .template-stat-box,
+[data-theme="light"] .template-node-row {
+  background: #f4f9fb !important;
+  border-color: #c5dce6 !important;
+}
+
+[data-theme="light"] .template-cat-pill {
+  background: #e8f2f6 !important;
+  color: #0c2233 !important;
+  border-color: #b6cedb !important;
+}
+
+[data-theme="light"] .template-cat-pill.active {
+  background: linear-gradient(135deg, #0284c7, #0d9488) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+/* === PHASE 20: CLEAN LIGHT TEMPLATES, NON-BLOCKING DEPLOY CONSOLE & ZERO HORIZONTAL OVERFLOW === */
+html, body, .designer-page, .designer-main, .canvas-workspace-body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+/* Fix dark preview boxes inside Architecture Template Library in Light Mode */
+[data-theme="light"] .template-modal,
+[data-theme="light"] .template-modal-grid,
+[data-theme="light"] .template-list-pane,
+[data-theme="light"] .template-preview-pane,
+[data-theme="light"] .template-preview-card,
+[data-theme="light"] .template-metric-card,
+[data-theme="light"] .template-component-item,
+[data-theme="light"] .template-stat-box,
+[data-theme="light"] .template-node-row,
+[data-theme="light"] .template-preview-stats > div,
+[data-theme="light"] .template-included-list > div {
+  background: #f3f9fb !important;
+  border-color: #b6cedb !important;
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .template-preview-stats strong,
+[data-theme="light"] .template-preview-stats span,
+[data-theme="light"] .template-included-list strong,
+[data-theme="light"] .template-included-list span,
+[data-theme="light"] .template-preview-pane h3,
+[data-theme="light"] .template-preview-pane h4,
+[data-theme="light"] .template-preview-pane p {
+  color: #0c2233 !important;
+}
+
+/* Make Deploy Modal a clean wide floating console without a white sheet covering the canvas */
+.design-modal-backdrop:has(.deploy-modal) {
+  background: rgba(6, 16, 28, 0.45) !important;
+  backdrop-filter: blur(2px) !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.deploy-modal {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  margin: 0 auto !important;
+  width: min(1220px, 94vw) !important;
+  max-width: 94vw !important;
+  min-height: 76vh !important;
+  max-height: 88vh !important;
+}
+
+/* === PHASE 21: THEME-MATCHED TEMPLATES, ZOOM CONTROLS & CLEAN DEPLOY VIEW === */
+[data-theme="light"] .template-modal,
+[data-theme="light"] .template-modal-body,
+[data-theme="light"] .template-modal-grid,
+[data-theme="light"] .template-list-pane,
+[data-theme="light"] .template-preview-pane,
+[data-theme="light"] .template-preview-card,
+[data-theme="light"] .template-metric-card,
+[data-theme="light"] .template-component-item,
+[data-theme="light"] .template-stat-box,
+[data-theme="light"] .template-node-row,
+[data-theme="light"] .template-preview-stats > div,
+[data-theme="light"] .template-included-list > div {
+  background: #f5fafe !important;
+  border-color: #bdd4e2 !important;
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .template-modal *,
+[data-theme="light"] .template-preview-pane *,
+[data-theme="light"] .template-included-list * {
+  color: #0c2233 !important;
+}
+
+/* Zoom (+ / - / Fit View) controls in Light & Dark Theme */
+[data-theme="light"] .react-flow__controls,
+[data-theme="light"] .react-flow__controls-button {
+  background: #ffffff !important;
+  border-color: #b6cedb !important;
+  color: #0c2233 !important;
+  fill: #0c2233 !important;
+}
+
+[data-theme="light"] .react-flow__controls-button svg,
+[data-theme="light"] .react-flow__controls-button path {
+  fill: #0c2233 !important;
+  stroke: #0c2233 !important;
+}
+
+[data-theme="light"] .react-flow__controls-button:hover {
+  background: #e6f4fa !important;
+}
+
+/* Remove heavy full-screen dark/white sheet blocking canvas on Share and Deploy */
+.design-modal-backdrop:has(.share-modal),
+.design-modal-backdrop:has(.deploy-modal) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: none !important;
+}
+
+.design-modal-backdrop:has(.share-modal) .share-modal,
+.design-modal-backdrop:has(.deploy-modal) .deploy-modal {
+  pointer-events: auto !important;
+  box-shadow: 0 20px 50px rgba(10, 25, 47, 0.28) !important;
+}
+
+.deploy-modal {
+  width: min(1180px, 94vw) !important;
+  max-width: 94vw !important;
+  min-height: 74vh !important;
+  max-height: 86vh !important;
+}
+
+[data-theme="light"] .deploy-modal,
+[data-theme="light"] .deploy-modal *,
+[data-theme="light"] .deploy-detail-header strong,
+[data-theme="light"] .deploy-logs-box,
+[data-theme="light"] .deploy-logs-box * {
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .deploy-modal {
+  background: #ffffff !important;
+  border-color: #b6cedb !important;
+}
+
+[data-theme="light"] .deploy-jobs-sidebar,
+[data-theme="light"] .deploy-job-detail,
+[data-theme="light"] .deploy-logs-box,
+[data-theme="light"] .deploy-approval-box {
+  background: #f5fafe !important;
+  border-color: #c5dce6 !important;
+}
+
+/* === PHASE 22: LIGHT THEME TEMPLATE ROWS & SPACIOUS DEPLOY CONSOLE === */
+[data-theme="light"] .template-resource-list ul li,
+[data-theme="light"] .template-safety-box {
+  background: #f3f9fb !important;
+  border-color: #b6cedb !important;
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .template-resource-list ul li strong,
+[data-theme="light"] .template-resource-list ul li small,
+[data-theme="light"] .template-safety-box strong,
+[data-theme="light"] .template-safety-box p {
+  color: #0c2233 !important;
+}
+
+[data-theme="light"] .template-res-icon {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+}
+
+/* Remove backdrop covering canvas on Share and Deploy */
+.design-modal-backdrop:has(.share-modal),
+.design-modal-backdrop:has(.deploy-modal) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: none !important;
+  padding: 12px !important;
+}
+
+.design-modal-backdrop:has(.share-modal) .share-modal,
+.design-modal-backdrop:has(.deploy-modal) .deploy-modal {
+  pointer-events: auto !important;
+}
+
+/* Wide spacious Deploy console so job list, plan, checkboxes & Reject/Approve buttons fit cleanly */
+.deploy-modal {
+  width: min(1240px, 95vw) !important;
+  max-width: 95vw !important;
+  min-height: 78vh !important;
+  max-height: 90vh !important;
+}
+
+.deploy-modal .deploy-modal-grid {
+  grid-template-columns: 280px minmax(0, 1fr) !important;
+  gap: 18px !important;
+}
+
+.deploy-modal .config-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  justify-content: flex-end !important;
+}
+
+.deploy-modal .config-actions .canvas-action {
+  flex: 0 1 auto !important;
+  white-space: nowrap !important;
+}
+
+/* === PHASE 23: LIGHT-GREEN HEALTHY/ACTIVE BADGES, RED FAULT BADGES & CLEAN DEPLOY LAYOUT === */
+.sim-lifecycle-pill.running,
+.sim-health-pill.healthy,
+.sim-res-state.healthy,
+.sim-res-state.active {
+background: rgba(34, 197, 94, 0.18) !important;
+color: #15803d !important;
+border-color: rgba(34, 197, 94, 0.45) !important;
+}
+
+.sim-res-state.failed,
+.sim-res-state.stopped,
+.sim-res-state.disconnected,
+.sim-health-pill.degraded {
+background: rgba(239, 68, 68, 0.16) !important;
+color: #b91c1c !important;
+border-color: rgba(239, 68, 68, 0.42) !important;
+}
+
+/* Remove white/dark full-screen backdrop covering the canvas on Deploy */
+.design-modal-backdrop:has(.deploy-modal) {
+position: fixed !important;
+inset: 56px 0 0 0 !important;
+background: transparent !important;
+backdrop-filter: none !important;
+pointer-events: none !important;
+justify-content: flex-end !important;
+align-items: stretch !important;
+padding: 0 !important;
+}
+
+.deploy-modal {
+position: relative !important;
+width: min(760px, 68vw) !important;
+max-width: 68vw !important;
+height: 100% !important;
+max-height: 100% !important;
+border-radius: 0 !important;
+pointer-events: auto !important;
+overflow-y: auto !important;
+overflow-x: hidden !important;
+box-shadow: -12px 0 36px rgba(15, 23, 42, 0.16) !important;
+}
+
+.deploy-modal .deploy-modal-grid {
+grid-template-columns: 220px minmax(0, 1fr) !important;
+gap: 14px !important;
+}
+
+.deploy-modal .deploy-approval-box .config-actions {
+display: flex !important;
+flex-wrap: wrap !important;
+gap: 10px !important;
+justify-content: flex-end !important;
+}
+
+.deploy-modal .deploy-approval-box .canvas-action {
+flex: 0 1 auto !important;
+width: auto !important;
+white-space: nowrap !important;
+}
+
+[data-theme="light"] .deploy-modal,
+[data-theme="light"] .deploy-modal *,
+[data-theme="light"] .deploy-detail-header strong,
+[data-theme="light"] .deploy-logs-box,
+[data-theme="light"] .deploy-logs-box * {
+color: #0c2233 !important;
+}
+
+/* === PHASE 24: CLEAN NON-BLOCKING DEPLOY DRAWER, WIDE FIT & HIGH CONTRAST === */
+.design-modal-backdrop:has(.deploy-modal) {
+position: fixed !important;
+inset: 56px 0 0 0 !important;
+display: flex !important;
+justify-content: flex-end !important;
+align-items: stretch !important;
+background: transparent !important;
+backdrop-filter: none !important;
+pointer-events: none !important;
+padding: 0 !important;
+}
+
+.deploy-modal {
+position: relative !important;
+margin-left: auto !important;
+width: min(880px, 74vw) !important;
+max-width: 74vw !important;
+height: 100% !important;
+max-height: 100% !important;
+border-radius: 0 !important;
+pointer-events: auto !important;
+overflow-y: auto !important;
+overflow-x: hidden !important;
+box-sizing: border-box !important;
+box-shadow: -14px 0 36px rgba(15, 23, 42, 0.18) !important;
+}
+
+.deploy-modal,
+.deploy-modal * {
+box-sizing: border-box !important;
+}
+
+.deploy-modal .deploy-modal-grid {
+display: grid !important;
+grid-template-columns: 230px minmax(0, 1fr) !important;
+gap: 16px !important;
+align-items: start !important;
+width: 100% !important;
+}
+
+.deploy-modal .deploy-job-detail,
+.deploy-modal .deploy-approval-box,
+.deploy-modal .deploy-logs-box {
+min-width: 0 !important;
+max-width: 100% !important;
+}
+
+.deploy-modal .deploy-confirm-check {
+display: flex !important;
+align-items: flex-start !important;
+gap: 10px !important;
+width: 100% !important;
+line-height: 1.45 !important;
+}
+
+.deploy-modal .deploy-approval-box .config-actions {
+display: flex !important;
+flex-wrap: wrap !important;
+align-items: center !important;
+justify-content: flex-end !important;
+gap: 10px !important;
+width: 100% !important;
+margin-top: 12px !important;
+}
+
+.deploy-modal .deploy-approval-box .canvas-action {
+flex: 0 1 auto !important;
+width: auto !important;
+max-width: 100% !important;
+white-space: nowrap !important;
+}
+
+[data-theme="light"] .deploy-modal,
+[data-theme="light"] .deploy-modal *,
+[data-theme="light"] .deploy-detail-header strong,
+[data-theme="light"] .deploy-confirm-check,
+[data-theme="light"] .deploy-confirm-check span,
+[data-theme="light"] .deploy-logs-box,
+[data-theme="light"] .deploy-logs-box * {
+color: #0c2233 !important;
+}
+
+[data-theme="light"] .deploy-modal {
+background: #ffffff !important;
+border-color: #b6cedb !important;
+}
+
+[data-theme="light"] .deploy-jobs-sidebar,
+[data-theme="light"] .deploy-job-detail,
+[data-theme="light"] .deploy-logs-box,
+[data-theme="light"] .deploy-approval-box {
+background: #f5fafe !important;
+border-color: #c5dce6 !important;
+}
+
+/* === PHASE 25: DIRECT TARGETING OF .modal-backdrop & .design-modal.deployment-modal === */
+.modal-backdrop:has(.deployment-modal) {
+position: fixed !important;
+inset: 56px 0 0 0 !important;
+display: flex !important;
+justify-content: flex-end !important;
+align-items: stretch !important;
+background: transparent !important;
+backdrop-filter: none !important;
+pointer-events: none !important;
+padding: 0 !important;
+z-index: 40 !important;
+}
+
+.design-modal.deployment-modal {
+position: relative !important;
+margin-left: auto !important;
+width: min(860px, 72vw) !important;
+max-width: 72vw !important;
+height: 100% !important;
+max-height: 100% !important;
+border-radius: 0 !important;
+pointer-events: auto !important;
+overflow-y: auto !important;
+overflow-x: hidden !important;
+box-sizing: border-box !important;
+box-shadow: -14px 0 36px rgba(15, 23, 42, 0.22) !important;
+}
+
+.design-modal.deployment-modal,
+.design-modal.deployment-modal * {
+box-sizing: border-box !important;
+}
+
+.design-modal.deployment-modal .deploy-modal-grid {
+display: grid !important;
+grid-template-columns: 225px minmax(0, 1fr) !important;
+gap: 16px !important;
+align-items: start !important;
+max-height: none !important;
+overflow: visible !important;
+width: 100% !important;
+}
+
+.design-modal.deployment-modal .deploy-job-detail,
+.design-modal.deployment-modal .deploy-approval-box,
+.design-modal.deployment-modal .deploy-logs-box {
+min-width: 0 !important;
+max-width: 100% !important;
+}
+
+.design-modal.deployment-modal .deploy-confirm-check {
+display: flex !important;
+align-items: flex-start !important;
+gap: 10px !important;
+width: 100% !important;
+line-height: 1.45 !important;
+}
+
+.design-modal.deployment-modal .deploy-approval-box .config-actions {
+display: flex !important;
+flex-wrap: wrap !important;
+align-items: center !important;
+justify-content: flex-end !important;
+gap: 10px !important;
+width: 100% !important;
+margin-top: 12px !important;
+}
+
+.design-modal.deployment-modal .deploy-approval-box .canvas-action {
+flex: 0 1 auto !important;
+width: auto !important;
+max-width: 100% !important;
+white-space: nowrap !important;
+}
+
+[data-theme="light"] .design-modal.deployment-modal,
+[data-theme="light"] .design-modal.deployment-modal *,
+[data-theme="light"] .design-modal.deployment-modal .deploy-detail-header strong,
+[data-theme="light"] .design-modal.deployment-modal .deploy-confirm-check,
+[data-theme="light"] .design-modal.deployment-modal .deploy-confirm-check span,
+[data-theme="light"] .design-modal.deployment-modal .deploy-logs-box,
+[data-theme="light"] .design-modal.deployment-modal .deploy-logs-box * {
+color: #0c2233 !important;
+}
+
+[data-theme="light"] .design-modal.deployment-modal {
+background: #ffffff !important;
+border-color: #b6cedb !important;
+}
+
+[data-theme="light"] .design-modal.deployment-modal .deploy-jobs-sidebar,
+[data-theme="light"] .design-modal.deployment-modal .deploy-job-detail,
+[data-theme="light"] .design-modal.deployment-modal .deploy-logs-box,
+[data-theme="light"] .design-modal.deployment-modal .deploy-approval-box {
+background: #f5fafe !important;
+border-color: #c5dce6 !important;
+}
+
+/* === PHASE 26: NON-BLOCKING SHARE MODAL OVER INFRASTRUCTURE CANVAS === */
+.modal-backdrop:has(.share-modal),
+.design-modal-backdrop:has(.share-modal) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: none !important;
+}
+
+.modal-backdrop:has(.share-modal) .share-modal,
+.design-modal-backdrop:has(.share-modal) .share-modal {
+  pointer-events: auto !important;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22) !important;
+}
+
+/* === PHASE 27: TRANSPARENT BACKDROP FOR SHARE MODAL SO CANVAS REMAINS VISIBLE === */
+.modal-backdrop:has(.share-modal) {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: none !important;
+}
+
+.modal-backdrop:has(.share-modal) .share-modal {
+  pointer-events: auto !important;
+  background-color: #ffffff;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.24) !important;
+}
+
+/* === PHASE 28: LIGHT/DARK THEME POLISH FOR REVOKED VIEWER & SHARE OVERLAY === */
+.shared-viewer-state {
+  font-family: inherit;
+  max-width: 480px;
+  padding: 32px 28px;
+  border-radius: 16px;
+  text-align: center;
+  background: #111a2c;
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.28);
+}
+
+.shared-viewer-state h2 {
+  margin: 12px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f8fafc;
+}
+
+.shared-viewer-state p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+[data-theme="light"] .shared-viewer-state,
+body:not([data-theme="dark"]) .shared-viewer-state {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .shared-viewer-state h2,
+body:not([data-theme="dark"]) .shared-viewer-state h2 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .shared-viewer-state p,
+body:not([data-theme="dark"]) .shared-viewer-state p {
+  color: #334155;
+}
+
+.modal-backdrop:has(.share-modal),
+.design-modal-backdrop:has(.share-modal) {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: none !important;
+}
+
+.modal-backdrop:has(.share-modal) .share-modal,
+.design-modal-backdrop:has(.share-modal) .share-modal {
+  pointer-events: auto !important;
+}
+
+/* === PHASE 29: EXACT DARK & LIGHT THEME SYNC FOR SHARE MODAL & REVOKED VIEWER === */
+.modal-backdrop:has(.share-modal),
+.design-modal-backdrop:has(.share-modal) {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: none !important;
+}
+
+.modal-backdrop:has(.share-modal) .share-modal,
+.design-modal-backdrop:has(.share-modal) .share-modal {
+  pointer-events: auto !important;
+  background: #111a2c !important;
+  background-color: #111a2c !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  box-shadow: 0 20px 48px rgba(2, 6, 23, 0.45) !important;
+}
+
+.modal-backdrop:has(.share-modal) .share-modal h3,
+.design-modal-backdrop:has(.share-modal) .share-modal h3,
+.modal-backdrop:has(.share-modal) .share-modal strong,
+.design-modal-backdrop:has(.share-modal) .share-modal strong {
+  color: #f8fafc !important;
+}
+
+.modal-backdrop:has(.share-modal) .share-modal p,
+.design-modal-backdrop:has(.share-modal) .share-modal p,
+.modal-backdrop:has(.share-modal) .share-modal span,
+.design-modal-backdrop:has(.share-modal) .share-modal span,
+.modal-backdrop:has(.share-modal) .share-modal small,
+.design-modal-backdrop:has(.share-modal) .share-modal small {
+  color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .modal-backdrop:has(.share-modal) .share-modal,
+[data-theme="light"] .design-modal-backdrop:has(.share-modal) .share-modal {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18) !important;
+}
+
+[data-theme="light"] .modal-backdrop:has(.share-modal) .share-modal h3,
+[data-theme="light"] .design-modal-backdrop:has(.share-modal) .share-modal h3,
+[data-theme="light"] .modal-backdrop:has(.share-modal) .share-modal strong,
+[data-theme="light"] .design-modal-backdrop:has(.share-modal) .share-modal strong {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .modal-backdrop:has(.share-modal) .share-modal p,
+[data-theme="light"] .design-modal-backdrop:has(.share-modal) .share-modal p,
+[data-theme="light"] .modal-backdrop:has(.share-modal) .share-modal span,
+[data-theme="light"] .design-modal-backdrop:has(.share-modal) .share-modal span,
+[data-theme="light"] .modal-backdrop:has(.share-modal) .share-modal small,
+[data-theme="light"] .design-modal-backdrop:has(.share-modal) .share-modal small {
+  color: #334155 !important;
+}
+
+/* === PHASE 30: COMPACT NON-BLOCKING SHARE CARD & THEME HARMONY === */
+.modal-backdrop:has(.share-modal),
+.design-modal-backdrop:has(.share-modal) {
+  position: fixed !important;
+  inset: auto 18px 18px 18px !important;
+  width: fit-content !important;
+  max-width: min(560px, calc(100vw - 36px)) !important;
+  height: fit-content !important;
+  padding: 0 !important;
+  display: block !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: none !important;
+  z-index: 45 !important;
+}
+
+.modal-backdrop:has(.share-modal) .share-modal,
+.design-modal-backdrop:has(.share-modal) .share-modal {
+  pointer-events: auto !important;
+  width: min(520px, calc(100vw - 36px)) !important;
+  max-height: 76vh !important;
+  margin: 0 !important;
+  background: #111a2c !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  box-shadow: 0 20px 48px rgba(2, 6, 23, 0.45) !important;
+}
+
+[data-theme="light"] .modal-backdrop:has(.share-modal) .share-modal,
+[data-theme="light"] .design-modal-backdrop:has(.share-modal) .share-modal {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18) !important;
 }

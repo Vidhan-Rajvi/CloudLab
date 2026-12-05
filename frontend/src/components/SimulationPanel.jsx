@@ -135,7 +135,7 @@ function SimulationPanel({
     if (!simulationSession) return
     const report = {
       exported_at: new Date().toISOString(),
-      platform: 'CloudLab Infrastructure Simulation Engine (Phase 10)',
+      platform: 'CloudLab Infrastructure Simulation Engine ()',
       note: 'All states and paths are simulated and do not alter saved designs or live infrastructure.',
       simulation: simulationSession,
       what_if_comparison: whatIfResult,
@@ -156,7 +156,7 @@ function SimulationPanel({
       <div className="config-panel-header">
         <div>
           <span className="config-eyebrow">
-            PHASE 10 · INTERACTIVE SIMULATION STUDIO
+            INTERACTIVE SIMULATION STUDIO
           </span>
           <h3>Simulation Engine</h3>
         </div>

@@ -233,7 +233,7 @@ function ShareManagementModal({ isOpen, designId, designName, onClose }) {
             </div>
           ) : (
             <div className="saved-design-list">
-              {shares.map((item) => (
+              {(Array.isArray(shares) ? shares : []).map((item) => (
                 <div className="saved-design-item" key={item.id}>
                   <div className="saved-design-meta">
                     <div className="saved-design-title-row">
