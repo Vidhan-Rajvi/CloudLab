@@ -93,7 +93,7 @@ function AnalysisPanel({
     <aside className="simulation-drawer analysis-drawer" aria-label="AI Infrastructure Analysis Studio">
       <div className="config-panel-header">
         <div>
-          <span className="config-eyebrow">PHASE 11 · INTELLIGENT ANALYSIS STUDIO</span>
+          <span className="config-eyebrow">INTELLIGENT ANALYSIS STUDIO</span>
           <h3>Architecture &amp; AI Advisor</h3>
         </div>
         <button

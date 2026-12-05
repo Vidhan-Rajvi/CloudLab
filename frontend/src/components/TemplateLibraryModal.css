@@ -73,8 +73,8 @@
 }
 
 .template-cat-btn.active {
-  border-color: #8b7cff;
-  background: rgba(139, 124, 255, 0.18);
+  border-color: #14b8a6;
+  background: rgba(20, 184, 166, 0.18);
   color: #ffffff;
   font-weight: 600;
 }
@@ -135,12 +135,12 @@
 }
 
 .template-card:hover {
-  border-color: rgba(139, 124, 255, 0.45);
+  border-color: rgba(20, 184, 166, 0.45);
 }
 
 .template-card.selected {
-  border-color: #8b7cff;
-  background: rgba(139, 124, 255, 0.12);
+  border-color: #14b8a6;
+  background: rgba(20, 184, 166, 0.12);
 }
 
 .template-card-top {
@@ -153,7 +153,7 @@
 .template-provider-badge {
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(139, 124, 255, 0.18);
+  background: rgba(20, 184, 166, 0.18);
   color: #c2b8ff;
   font-size: 9px;
   font-weight: 700;
@@ -266,7 +266,7 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background: rgba(139, 124, 255, 0.16);
+  background: rgba(20, 184, 166, 0.16);
   color: #b8adff;
   display: inline-flex;
   align-items: center;
@@ -287,9 +287,9 @@
 
 .template-safety-box {
   padding: 12px 13px;
-  border: 1px solid rgba(139, 124, 255, 0.22);
+  border: 1px solid rgba(20, 184, 166, 0.22);
   border-radius: 9px;
-  background: rgba(139, 124, 255, 0.07);
+  background: rgba(20, 184, 166, 0.07);
 }
 
 .template-safety-box strong {

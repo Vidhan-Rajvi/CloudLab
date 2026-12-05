@@ -40,7 +40,7 @@
   font-family: 'Space Grotesk', sans-serif;
   font-size: 23px;
   font-weight: 700;
-  background: linear-gradient(140deg, #8b7cff, #5945d8);
+  background: linear-gradient(140deg, #14b8a6, #5945d8);
   box-shadow: 0 5px 22px rgba(108, 92, 231, 0.3);
 }
 
@@ -135,7 +135,7 @@
 
 .nav-item.active {
   color: #d7d2ff;
-  border-color: rgba(139, 124, 255, 0.18);
+  border-color: rgba(20, 184, 166, 0.18);
   background: rgba(108, 92, 231, 0.14);
 }
 
@@ -406,7 +406,7 @@
 
 .card-icon.purple {
   color: #b6aaff;
-  background: rgba(139, 124, 255, 0.15);
+  background: rgba(20, 184, 166, 0.15);
 }
 
 .card-icon.blue {
@@ -721,7 +721,7 @@
 .api-panel a {
   flex-shrink: 0;
   padding: 9px 11px;
-  border: 1px solid rgba(139, 124, 255, 0.25);
+  border: 1px solid rgba(20, 184, 166, 0.25);
   border-radius: 8px;
   color: #bcb3ff;
   background: rgba(108, 92, 231, 0.1);
@@ -859,4 +859,315 @@
   .coming-tag {
     display: none;
   }
+}
+
+/* === PHASE 15.9 EMERALD/SAPPHIRE PALETTE & AUTH === */
+.brand-logo-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  background: #071322;
+  flex-shrink: 0;
+}
+
+.workspace-badge, .active-pill, .nav-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.16);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="light"] .workspace-badge,
+[data-theme="light"] .active-pill {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #6ee7b7;
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(16, 185, 129, 0.16)) !important;
+  color: #38bdf8 !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
+}
+
+[data-theme="light"] .nav-item.active {
+  background: linear-gradient(135deg, #e0f2fe, #ccfbf1) !important;
+  color: #0369a1 !important;
+  border-color: #7dd3fc !important;
+}
+
+.sidebar-nav button.nav-item,
+.sidebar-bottom button.nav-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.sidebar-account-card {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-account-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.signout-mini-btn {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+[data-theme="light"] .signout-mini-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.theme-toggle-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.primary-cta-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+}
+
+.primary-cta-btn.large { padding: 11px 18px; font-size: 13px; }
+.primary-cta-btn.full-width { width: 100%; margin-top: 6px; }
+
+.secondary-cta-btn {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.secondary-cta-btn.compact { padding: 7px 12px; }
+
+.auth-modal-card { max-width: 440px !important; }
+.auth-form-stack { display: flex; flex-direction: column; gap: 11px; }
+
+.google-auth-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.google-g-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0284c7;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.auth-divider {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 4px 0;
+}
+
+.guest-mode-box {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.guest-mode-box strong { display: block; font-size: 12px; color: var(--text-primary); }
+.guest-mode-box small { display: block; font-size: 11px; color: var(--text-secondary); }
+
+.hero-banner {
+  padding: 24px 26px;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-cta-row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+.module-focus-panel { margin-bottom: 18px; border: 1px solid var(--border-strong) !important; }
+.roadmap-card.interactive { width: 100%; text-align: left; }
+
+.settings-row {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.settings-row strong { display: block; font-size: 13px; color: var(--text-primary); }
+.settings-row small { display: block; margin-top: 2px; font-size: 11px; color: var(--text-secondary); }
+
+[data-theme="light"] .dashboard-layout,
+[data-theme="light"] .main-content { background: var(--bg-app); color: #0c2233; }
+[data-theme="light"] .sidebar,
+[data-theme="light"] .topbar,
+[data-theme="light"] .overview-card,
+[data-theme="light"] .panel,
+[data-theme="light"] .welcome-status,
+[data-theme="light"] .service-row,
+[data-theme="light"] .roadmap-card,
+[data-theme="light"] .workspace-switcher {
+  background: #ffffff;
+  border-color: rgba(15, 76, 92, 0.14);
+  color: #0c2233;
+  box-shadow: var(--shadow-card);
+}
+[data-theme="light"] .welcome-section h1,
+[data-theme="light"] .card-main-value,
+[data-theme="light"] .panel h2,
+[data-theme="light"] .panel h3,
+[data-theme="light"] .service-details strong,
+[data-theme="light"] .roadmap-card strong,
+[data-theme="light"] .brand-copy strong,
+[data-theme="light"] .workspace-copy strong,
+[data-theme="light"] .profile-copy strong,
+[data-theme="light"] .breadcrumb strong { color: #0c2233; }
+[data-theme="light"] .welcome-section p,
+[data-theme="light"] .card-description,
+[data-theme="light"] .panel p,
+[data-theme="light"] .service-details span,
+[data-theme="light"] .roadmap-card span,
+[data-theme="light"] .nav-item { color: #33556e; }
+
+/* === PHASE 16 POLISH: CRISP DASHBOARD CARDS & ICON THEME BUTTON === */
+.theme-toggle-btn {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+}
+
+.service-row,
+.roadmap-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 14px 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-elevated) !important;
+  min-width: 0 !important;
+}
+
+.service-details,
+.roadmap-card > div:nth-child(2) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.status-indicator,
+.active-pill {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="light"] .status-indicator.healthy {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border: 1px solid #6ee7b7 !important;
+}
+
+[data-theme="light"] .service-row,
+[data-theme="light"] .roadmap-card {
+  background: #f8fbfd !important;
+  border-color: #cbdde6 !important;
+}
+
+/* === PHASE 17: TRANSPARENT LOGO & FULL DEPLOYMENT DASHBOARD === */
+.brand-logo-img,
+.designer-brand-logo {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+}
+
+/* Seamless logo blend in both Dark and Light themes */
+.brand-logo-img,
+.designer-brand-logo {
+  mix-blend-mode: lighten !important;
+  background: transparent !important;
+}
+
+[data-theme="light"] .brand-logo-img,
+[data-theme="light"] .designer-brand-logo {
+  mix-blend-mode: multiply !important;
+  background: transparent !important;
 }

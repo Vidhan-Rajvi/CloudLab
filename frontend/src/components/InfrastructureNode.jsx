@@ -1,5 +1,6 @@
-import { Handle, Position } from '@xyflow/react'
-import { summarizeConfig } from '../utils/componentSchemas'
+import { Handle, Position } from "@xyflow/react"
+import { summarizeConfig } from "../utils/componentSchemas"
+import ComponentLogo from "./ComponentLogo"
 
 function InfrastructureNode({ data, selected }) {
   const isConfigured = Boolean(data.configured)
@@ -8,12 +9,16 @@ function InfrastructureNode({ data, selected }) {
   const isTrafficActive = Boolean(data.isTrafficActive)
   const summary = data.config
     ? summarizeConfig(data.category, data.config)
-    : 'Design component'
+    : "Design component"
 
-  const statusClass = validationStatus ? `validation-${validationStatus}` : ''
+  const statusClass = validationStatus ? `validation-${validationStatus}` : ""
+  const simClass = simState ? `sim-${String(simState).toLowerCase()}` : ""
+  const trafficClass = isTrafficActive ? "sim-traffic-node" : ""
 
   return (
-    <div className={`infrastructure-node ${selected ? 'selected' : ''} ${statusClass}`}>
+    <div
+      className={`infrastructure-node ${selected ? "selected" : ""} ${statusClass} ${simClass} ${trafficClass}`}
+    >
       <Handle
         type="target"
         position={Position.Left}
@@ -31,15 +36,23 @@ function InfrastructureNode({ data, selected }) {
 
       <div className="node-header-row">
         <div className={`node-icon ${data.color}`}>
-          {data.icon}
+          <ComponentLogo
+            componentId={data.componentId}
+            fallbackIcon={data.icon}
+          />
         </div>
         <div className="node-badges-group">
-          {validationStatus === 'error' && (
+          {simState && (
+            <span className={`node-sim-badge ${String(simState).toLowerCase()}`}>
+              {simState}
+            </span>
+          )}
+          {validationStatus === "error" && (
             <span className="node-validation-badge error" title="Validation error on this resource">
               ✕ Error
             </span>
           )}
-          {validationStatus === 'warning' && (
+          {validationStatus === "warning" && (
             <span className="node-validation-badge warning" title="Validation warning on this resource">
               ! Warn
             </span>
@@ -57,7 +70,7 @@ function InfrastructureNode({ data, selected }) {
       </div>
 
       <div className="node-footer">
-        <span className={`node-status-dot ${isConfigured ? 'configured' : ''}`} />
+        <span className={`node-status-dot ${isConfigured ? "configured" : ""}`} />
         <span className="node-summary-text">{summary}</span>
       </div>
 
